@@ -7,7 +7,7 @@
 - **评估对象**：
   - 目标 A：综合智能体系统 · 选题库 —— <https://multi-agent-cases.app.workbuddy.host/?sharecode=NJ35Z55SX2>（纯静态前端，50 个案例，数据存 `localStorage`）
   - 目标 B：AI 来赛 · 智能体选题库 —— <https://wbapp-9xzmlqnsachfnmbtpkuatc.app.workbuddy.host/?sharecode=2VP7KKPDKQ>（纯静态前端 + WorkBuddy 云 SDK + 离线 Python 参考实现包 `harness-kit.zip`）
-- **方法边界**：仅 `GET` 抓取部署产物、查 npm registry / OSV / jsDelivr / GitHub 公开数据；未主动渗透、未尝试口令或爆破分享码、未写入业务数据、未触碰云端后台。两个站点均无公开源码仓库，故 Scorecard 无官方评分，改为按产物可观测项人工预评（7 项可判定检查项全部 0 分，其余 11 项因无仓库不适用，可观测面折算 0/10）。
+- **方法边界**：仅 `GET` 抓取部署产物、查 npm registry / OSV / jsDelivr / GitHub 公开数据；未主动渗透、未尝试口令或爆破分享码、未写入业务数据、未触碰云端后台。两个站点均无公开源码仓库，故 Scorecard 无官方评分，改为按产物可观测项人工预评（9 项可判定检查项全部 0 分，其余 9 项因无仓库不适用，可观测面折算 0/10）。
 
 ## 结论摘要
 

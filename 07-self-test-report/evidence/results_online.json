@@ -1,0 +1,3673 @@
+[
+ {
+  "tag": "S1-1",
+  "method": "GET",
+  "path": "/",
+  "status": 200,
+  "ms": 623.8,
+  "len": 40989,
+  "ctype": "text/html; charset=utf-8",
+  "body_head": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>工作台 · 交房缺陷与整改协同</title>\n<style>/* ==========================================================================\n   交房缺陷与整改协同 · 设计系统 v2.0「科技蓝」\n   --------------------------------------------------------------------------\n   配色血缘：对齐 MemoLink 桌面端设计令牌（core/constants.py AppTheme.Light）\n   —— 板岩蓝灰 + 科技蓝主色 + 深海军蓝侧栏，取 Stripe / Linear / Vercel\n   一类大厂克制风格，摒弃「AI 墨绿」的千篇一律。工程质检场景依旧可核验、\n   克制、专业，只是表达语言换成冷色系企业级 SaaS。\n\n   v2.0 变更（相对 v1.0「工程青蓝」）：\n   - 主色 青蓝 → 科技蓝 #2563eb / ",
+  "json": null
+ },
+ {
+  "tag": "S1-2",
+  "method": "GET",
+  "path": "/api/v1/health",
+  "status": 200,
+  "ms": 329.5,
+  "len": 35,
+  "ctype": "application/json",
+  "body_head": "{\"ok\":true,\"defects\":6,\"corpus\":63}",
+  "json": {
+   "ok": true,
+   "defects": 6,
+   "corpus": 63
+  }
+ },
+ {
+  "tag": "S1-3",
+  "method": "GET",
+  "path": "/docs",
+  "status": 200,
+  "ms": 257.2,
+  "len": 1014,
+  "ctype": "text/html; charset=utf-8",
+  "body_head": "\n    <!DOCTYPE html>\n    <html>\n    <head>\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <link type=\"text/css\" rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css\">\n    <link rel=\"shortcut icon\" href=\"https://fastapi.tiangolo.com/img/favicon.png\">\n    <title>交房缺陷与整改协同 · MVP - Swagger UI</title>\n    </head>\n    <body>\n    <div id=\"swagger-ui\">\n    </div>\n    <script src=\"https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js\"></script>\n    <!-- `SwaggerUIBundle` is now available on the page -->\n    <script>\n    const",
+  "json": null
+ },
+ {
+  "tag": "S1-4",
+  "method": "GET",
+  "path": "/openapi.json",
+  "status": 200,
+  "ms": 231.7,
+  "len": 14174,
+  "ctype": "application/json",
+  "body_head": "{\"openapi\":\"3.1.0\",\"info\":{\"title\":\"交房缺陷与整改协同 · MVP\",\"description\":\"FastAPI + Harness + RAG 知识库 + 权限分层；合成数据演示，只读不回写。\",\"version\":\"1.0.0\"},\"paths\":{\"/\":{\"get\":{\"summary\":\"Root\",\"description\":\"浏览器访问展示演示界面；API 客户端（Accept: application/json）仍取项目信息。\",\"operationId\":\"root__get\",\"parameters\":[{\"name\":\"accept\",\"in\":\"header\",\"required\":false,\"schema\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"title\":\"Accept\"}}],\"responses\":{\"200\":{\"description\":\"Successful Response\",\"content\":{\"text/html\":{\"schema\":{\"type\":\"string\"}}}},\"422\":{\"description\":\"Validation Error\",\"content\":{\"application/json\":{\"schema\":{\"$r",
+  "json": {
+   "openapi": "3.1.0",
+   "info": {
+    "title": "交房缺陷与整改协同 · MVP",
+    "description": "FastAPI + Harness + RAG 知识库 + 权限分层；合成数据演示，只读不回写。",
+    "version": "1.0.0"
+   },
+   "paths": {
+    "/": {
+     "get": {
+      "summary": "Root",
+      "description": "浏览器访问展示演示界面；API 客户端（Accept: application/json）仍取项目信息。",
+      "operationId": "root__get",
+      "parameters": [
+       {
+        "name": "accept",
+        "in": "header",
+        "required": false,
+        "schema": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "title": "Accept"
+        }
+       }
+      ],
+      "responses": {
+       "200": {
+        "description": "Successful Response",
+        "content": {
+         "text/html": {
+          "schema": {
+           "type": "string"
+          }
+         }
+        }
+       },
+       "422": {
+        "description": "Validation Error",
+        "content": {
+         "application/json": {
+          "schema": {
+           "$ref": "#/components/schemas/HTTPValidationError"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "/api/v1/health": {
+     "get": {
+      "summary": "Health",
+      "operationId": "health_api_v1_health_get",
+      "responses": {
+       "200": {
+        "description": "Successful Response",
+        "content": {
+         "application/json": {
+          "schema": {
+           "additionalProperties": true,
+           "type": "object",
+           "title": "Response Health Api V1 Health Get"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "/api/v1/auth/login": {
+     "post": {
+      "summary": "Login",
+      "operationId": "login_api_v1_auth_login_post",
+      "requestBody": {
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/LoginRequest"
+         }
+        }
+       },
+       "required": true
+      },
+      "responses": {
+       "200": {
+        "description": "Successful Response",
+        "content": {
+         "application/json": {
+          "schema": {
+           "additionalProperties": true,
+           "type": "object",
+           "title": "Response Login Api V1 Auth Login Post"
+          }
+         }
+        }
+       },
+       "422": {
+        "description": "Validation Error",
+        "content": {
+         "application/json": {
+          "schema": {
+           "$ref": "#/components/schemas/HTTPValidationError"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "/api/v1/me": {
+     "get": {
+      "summary": "Me",
+      "operationId": "me_api_v1_me_get",
+      "parameters": [
+       {
+        "name": "authorization",
+        "in": "header",
+        "required": false,
+        "schema": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "title": "Authorization"
+        }
+       },
+       {
+        "name": "X-Auth-Token",
+        "in": "header",
+        "required": false,
+        "schema": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "title": "X-Auth-Token"
+        }
+       }
+      ],
+      "responses": {
+       "200": {
+        "description": "Successful Response",
+        "content": {
+         "application/json": {
+          "schema": {
+           "type": "object",
+           "additionalProperties": true,
+           "title": "Response Me Api V1 Me Get"
+          }
+         }
+        }
+       },
+       "422": {
+        "description": "Validation Error",
+        "content": {
+         "application/json": {
+          "schema": {
+           "$ref": "#/components/schemas/HTTPValidationError"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "/api/v1/defects": {
+     "get": {
+      "summary": "List Defects",
+      "operationId": "list_defects_api_v1_defects_get",
+      "parameters": [
+       {
+        "name": "authorization",
+        "in": "header",
+        "required": false,
+        "schema": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "title": "Authorization"
+        }
+       },
+       {
+        "name": "X-Auth-Token",
+        "in": "header",
+        "required": false,
+        "schema": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "title": "X-Auth-Token"
+        }
+       }
+      ],
+      "responses": {
+       "200": {
+        "description": "Successful Response",
+        "content": {
+         "application/json": {
+          "schema": {
+           "type": "object",
+           "additionalProperties": true,
+           "title": "Response List Defects Api V1 Defects Get"
+          }
+         }
+        }
+       },
+       "422": {
+        "description": "Validation Error",
+        "content": {
+         "application/json": {
+          "schema": {
+           "$ref": "#/components/schemas/HTTPValidationError"
+          }
+         }
+        }
+       }
+      }
+     },
+     "post": {
+      "summary": "Create Defect",
+      "operationId": "create_defect_api_v1_defects_post",
+      "parameters": [
+       {
+        "name": "authorization",
+        "in": "header",
+        "required": false,
+        "schema": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "title": "Authorization"
+        }
+       },
+       {
+        "name": "X-Auth-Token",
+        "in": "header",
+        "required": false,
+        "schema": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "title": "X-Auth-Token"
+        }
+       }
+      ],
+      "requestBody": {
+       "required": true,
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/DefectCreate"
+         }
+        }
+       }
+      },
+      "responses": {
+       "201": {
+        "description": "Successful Response",
+        "content": {
+         "application/json": {
+          "schema": {
+           "type": "object",
+           "additionalProperties": true,
+           "title": "Response Create Defect Api V1 Defects Post"
+          }
+         }
+        }
+       },
+       "422": {
+        "description": "Validation Error",
+        "content": {
+         "application/json": {
+          "schema": {
+           "$ref": "#/components/schemas/HTTPValidationError"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "/api/v1/defects/{defect_id}/locate": {
+     "post": {
+      "summary": "Locate Defect",
+      "operationId": "locate_defect_api_v1_defects__defect_id__locate_post",
+      "parameters": [
+       {
+        "name": "defect_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+         "type": "string",
+         "title": "Defect Id"
+        }
+       },
+       {
+        "name": "mode",
+        "in": "query",
+        "required": false,
+        "schema": {
+         "type": "string",
+         "pattern": "^(rule|prompt)$",
+         "default": "rule",
+         "title": "Mode"
+        }
+       },
+       {
+        "name": "authorization",
+        "in": "header",
+        "required": false,
+        "schema": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "title": "Authorization"
+        }
+       },
+       {
+        "name": "X-Auth-Token",
+        "in": "header",
+        "required": false,
+        "schema": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "title": "X-Auth-Token"
+        }
+       }
+      ],
+      "responses": {
+       "200": {
+        "description": "Successful Response",
+        "content": {
+         "application/json": {
+          "schema": {
+           "type": "object",
+           "additionalProperties": true,
+           "title": "Response Locate Defect Api V1 Defects  Defect Id  Locate Post"
+          }
+         }
+        }
+       },
+       "422": {
+        "description": "Validation Error",
+        "content": {
+         "application/json": {
+          "schema": {
+           "$ref": "#/components/schemas/HTTPValidationError"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "/api/v1/defects/{defect_id}/review": {
+     "post": {
+      "summary": "Review Defect",
+      "operationId": "review_defect_api_v1_defects__defect_id__review_post",
+      "parameters": [
+       {
+        "name": "defect_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+         "type": "string",
+         "title": "Defect Id"
+        }
+       },
+       {
+        "name": "authorization",
+        "in": "header",
+        "required": false,
+        "schema": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "title": "Authorization"
+        }
+       },
+       {
+        "name": "X-Auth-Token",
+        "in": "header",
+        "required": false,
+        "schema": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "title": "X-Auth-Token"
+        }
+       }
+      ],
+      "requestBody": {
+       "required": true,
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/ReviewRequest"
+         }
+        }
+       }
+      },
+      "responses": {
+       "200": {
+        "description": "Successful Response",
+        "content": {
+         "application/json": {
+          "schema": {
+           "type": "object",
+           "additionalProperties": true,
+           "title": "Response Review Defect Api V1 Defects  Defect Id  Review Post"
+          }
+         }
+        }
+       },
+       "422": {
+        "description": "Validation Error",
+        "content": {
+         "application/json": {
+          "schema": {
+           "$ref": "#/components/schemas/HTTPValidationError"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "/api/v1/defects/{defect_id}/audit": {
+     "get": {
+      "summary": "Get Audit",
+      "operationId": "get_audit_api_v1_defects__defect_id__audit_get",
+      "parameters": [
+       {
+        "name": "defect_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+         "type": "string",
+         "title": "Defect Id"
+        }
+       },
+       {
+        "name": "authorization",
+        "in": "header",
+        "required": false,
+        "schema": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "title": "Authorization"
+        }
+       },
+       {
+        "name": "X-Auth-Token",
+        "in": "header",
+        "required": false,
+        "schema": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "title": "X-Auth-Token"
+        }
+       }
+      ],
+      "responses": {
+       "200": {
+        "description": "Successful Response",
+        "content": {
+         "application/json": {
+          "schema": {
+           "type": "object",
+           "additionalProperties": true,
+           "title": "Response Get Audit Api V1 Defects  Defect Id  Audit Get"
+          }
+         }
+        }
+       },
+       "422": {
+        "description": "Validation Error",
+        "content": {
+         "application/json": {
+          "schema": {
+           "$ref": "#/components/schemas/HTTPValidationError"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "/api/v1/knowledge/search": {
+     "get": {
+      "summary": "Knowledge Search",
+      "operationId": "knowledge_search_api_v1_knowledge_search_get",
+      "parameters": [
+       {
+        "name": "q",
+        "in": "query",
+        "required": true,
+        "schema": {
+         "type": "string",
+         "description": "检索问题",
+         "title": "Q"
+        },
+        "description": "检索问题"
+       },
+       {
+        "name": "top_k",
+        "in": "query",
+        "required": false,
+        "schema": {
+         "type": "integer",
+         "maximum": 20,
+         "minimum": 1,
+         "default": 5,
+         "title": "Top K"
+        }
+       },
+       {
+        "name": "authorization",
+        "in": "header",
+        "required": false,
+        "schema": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "title": "Authorization"
+        }
+       },
+       {
+        "name": "X-Auth-Token",
+        "in": "header",
+        "required": false,
+        "schema": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "title": "X-Auth-Token"
+        }
+       }
+      ],
+      "responses": {
+       "200": {
+        "description": "Successful Response",
+        "content": {
+         "application/json": {
+          "schema": {
+           "type": "object",
+           "additionalProperties": true,
+           "title": "Response Knowledge Search Api V1 Knowledge Search Get"
+          }
+         }
+        }
+       },
+       "422": {
+        "description": "Validation Error",
+        "content": {
+         "application/json": {
+          "schema": {
+           "$ref": "#/components/schemas/HTTPValidationError"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "/api/v1/knowledge/graph": {
+     "get": {
+      "summary": "Knowledge Graph",
+      "operationId": "knowledge_graph_api_v1_knowledge_graph_get",
+      "parameters": [
+       {
+        "name": "authorization",
+        "in": "header",
+        "required": false,
+        "schema": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "title": "Authorization"
+        }
+       },
+       {
+        "name": "X-Auth-Token",
+        "in": "header",
+        "required": false,
+        "schema": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "title": "X-Auth-Token"
+        }
+       }
+      ],
+      "responses": {
+       "200": {
+        "description": "Successful Response",
+        "content": {
+         "application/json": {
+          "schema": {
+           "type": "object",
+           "additionalProperties": true,
+           "title": "Response Knowledge Graph Api V1 Knowledge Graph Get"
+          }
+         }
+        }
+       },
+       "422": {
+        "description": "Validation Error",
+        "content": {
+         "application/json": {
+          "schema": {
+           "$ref": "#/components/schemas/HTTPValidationError"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "/api/v1/knowledge/mermaid": {
+     "get": {
+      "summary": "Knowledge Mermaid",
+      "operationId": "knowledge_mermaid_api_v1_knowledge_mermaid_get",
+      "parameters": [
+       {
+        "name": "authorization",
+        "in": "header",
+        "required": false,
+        "schema": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "title": "Authorization"
+        }
+       },
+       {
+        "name": "X-Auth-Token",
+        "in": "header",
+        "required": false,
+        "schema": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "title": "X-Auth-Token"
+        }
+       }
+      ],
+      "responses": {
+       "200": {
+        "description": "Successful Response",
+        "content": {
+         "application/json": {
+          "schema": {
+           "type": "object",
+           "additionalProperties": {
+            "type": "string"
+           },
+           "title": "Response Knowledge Mermaid Api V1 Knowledge Mermaid Get"
+          }
+         }
+        }
+       },
+       "422": {
+        "description": "Validation Error",
+        "content": {
+         "application/json": {
+          "schema": {
+           "$ref": "#/components/schemas/HTTPValidationError"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "/api/v1/llm/status": {
+     "get": {
+      "summary": "Llm Status Api",
+      "operationId": "llm_status_api_api_v1_llm_status_get",
+      "parameters": [
+       {
+        "name": "authorization",
+        "in": "header",
+        "required": false,
+        "schema": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "title": "Authorization"
+        }
+       },
+       {
+        "name": "X-Auth-Token",
+        "in": "header",
+        "required": false,
+        "schema": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "title": "X-Auth-Token"
+        }
+       }
+      ],
+      "responses": {
+       "200": {
+        "description": "Successful Response",
+        "content": {
+         "application/json": {
+          "schema": {
+           "type": "object",
+           "additionalProperties": true,
+           "title": "Response Llm Status Api Api V1 Llm Status Get"
+          }
+         }
+        }
+       },
+       "422": {
+        "description": "Validation Error",
+        "content": {
+         "application/json": {
+          "schema": {
+           "$ref": "#/components/schemas/HTTPValidationError"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "/api/v1/llm/answer": {
+     "post": {
+      "summary": "Llm Answer Api",
+      "description": "真实模型优先；无模型/调用失败自动降级 RAG，响应标明 backend。",
+      "operationId": "llm_answer_api_api_v1_llm_answer_post",
+      "parameters": [
+       {
+        "name": "q",
+        "in": "query",
+        "required": true,
+        "schema": {
+         "type": "string",
+         "description": "问题",
+         "title": "Q"
+        },
+        "description": "问题"
+       },
+       {
+        "name": "top_k",
+        "in": "query",
+        "required": false,
+        "schema": {
+         "type": "integer",
+         "maximum": 20,
+         "minimum": 1,
+         "default": 5,
+         "title": "Top K"
+        }
+       },
+       {
+        "name": "authorization",
+        "in": "header",
+        "required": false,
+        "schema": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "title": "Authorization"
+        }
+       },
+       {
+        "name": "X-Auth-Token",
+        "in": "header",
+        "required": false,
+        "schema": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "title": "X-Auth-Token"
+        }
+       }
+      ],
+      "responses": {
+       "200": {
+        "description": "Successful Response",
+        "content": {
+         "application/json": {
+          "schema": {
+           "type": "object",
+           "additionalProperties": true,
+           "title": "Response Llm Answer Api Api V1 Llm Answer Post"
+          }
+         }
+        }
+       },
+       "422": {
+        "description": "Validation Error",
+        "content": {
+         "application/json": {
+          "schema": {
+           "$ref": "#/components/schemas/HTTPValidationError"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "/api/v1/harness/run": {
+     "post": {
+      "summary": "Harness Run",
+      "operationId": "harness_run_api_v1_harness_run_post",
+      "parameters": [
+       {
+        "name": "gate",
+        "in": "query",
+        "required": false,
+        "schema": {
+         "anyOf": [
+          {
+           "type": "string",
+           "pattern": "^(G0|G1|G2|G3|G4)$"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "title": "Gate"
+        }
+       },
+       {
+        "name": "authorization",
+        "in": "header",
+        "required": false,
+        "schema": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "title": "Authorization"
+        }
+       },
+       {
+        "name": "X-Auth-Token",
+        "in": "header",
+        "required": false,
+        "schema": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "title": "X-Auth-Token"
+        }
+       }
+      ],
+      "responses": {
+       "200": {
+        "description": "Successful Response",
+        "content": {
+         "application/json": {
+          "schema": {
+           "type": "object",
+           "additionalProperties": true,
+           "title": "Response Harness Run Api V1 Harness Run Post"
+          }
+         }
+        }
+       },
+       "422": {
+        "description": "Validation Error",
+        "content": {
+         "application/json": {
+          "schema": {
+           "$ref": "#/components/schemas/HTTPValidationError"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "/api/v1/harness/report": {
+     "get": {
+      "summary": "Harness Report",
+      "operationId": "harness_report_api_v1_harness_report_get",
+      "parameters": [
+       {
+        "name": "authorization",
+        "in": "header",
+        "required": false,
+        "schema": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "title": "Authorization"
+        }
+       },
+       {
+        "name": "X-Auth-Token",
+        "in": "header",
+        "required": false,
+        "schema": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "title": "X-Auth-Token"
+        }
+       }
+      ],
+      "responses": {
+       "200": {
+        "description": "Successful Response",
+        "content": {
+         "application/json": {
+          "schema": {
+           "type": "object",
+           "additionalProperties": true,
+           "title": "Response Harness Report Api V1 Harness Report Get"
+          }
+         }
+        }
+       },
+       "422": {
+        "description": "Validation Error",
+        "content": {
+         "application/json": {
+          "schema": {
+           "$ref": "#/components/schemas/HTTPValidationError"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "components": {
+    "schemas": {
+     "DefectCreate": {
+      "properties": {
+       "unit": {
+        "type": "string",
+        "maxLength": 40,
+        "minLength": 3,
+        "pattern": "^[\\u4e00-\\u9fa5A-Za-z0-9\\-栋单元室号梯队层]+$",
+        "title": "Unit",
+        "description": "户号，如 7栋-1802"
+       },
+       "description": {
+        "type": "string",
+        "maxLength": 2000,
+        "minLength": 1,
+        "title": "Description",
+        "description": "缺陷描述，不得为空"
+       },
+       "photo_ids": {
+        "items": {
+         "type": "string"
+        },
+        "type": "array",
+        "title": "Photo Ids",
+        "description": "照片引用"
+       },
+       "expected_part": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Expected Part",
+        "description": "可选：预期部位编码（演示验收用）"
+       }
+      },
+      "type": "object",
+      "required": [
+       "unit",
+       "description"
+      ],
+      "title": "DefectCreate"
+     },
+     "HTTPValidationError": {
+      "properties": {
+       "detail": {
+        "items": {
+         "$ref": "#/components/schemas/ValidationError"
+        },
+        "type": "array",
+        "title": "Detail"
+       }
+      },
+      "type": "object",
+      "title": "HTTPValidationError"
+     },
+     "LoginRequest": {
+      "properties": {
+       "name": {
+        "type": "string",
+        "title": "Name",
+        "description": "具名操作人员",
+        "default": "演示用户"
+       },
+       "role": {
+        "type": "string",
+        "title": "Role",
+        "description": "admin/inspector/rectifier/auditor/viewer",
+        "default": "viewer"
+       }
+      },
+      "type": "object",
+      "title": "LoginRequest"
+     },
+     "ReviewRequest": {
+      "properties": {
+       "decision": {
+        "type": "string",
+        "enum": [
+         "采纳",
+         "不采纳",
+         "转人工"
+        ],
+        "title": "Decision",
+        "description": "采纳 / 不采纳 / 转人工"
+       },
+       "note": {
+        "type": "string",
+        "minLength": 1,
+        "title": "Note",
+        "description": "人工改动说明，由具名人员填写"
+       }
+      },
+      "type": "object",
+      "required": [
+       "decision",
+       "note"
+      ],
+      "title": "ReviewRequest"
+     },
+     "ValidationError": {
+      "properties": {
+       "loc": {
+        "items": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "integer"
+          }
+         ]
+        },
+        "type": "array",
+        "title": "Location"
+       },
+       "msg": {
+        "type": "string",
+        "title": "Message"
+       },
+       "type": {
+        "type": "string",
+        "title": "Error Type"
+       },
+       "input": {
+        "title": "Input"
+       },
+       "ctx": {
+        "type": "object",
+        "title": "Context"
+       }
+      },
+      "type": "object",
+      "required": [
+       "loc",
+       "msg",
+       "type"
+      ],
+      "title": "ValidationError"
+     }
+    }
+   }
+  }
+ },
+ {
+  "tag": "S2-login-admin",
+  "method": "POST",
+  "path": "/api/v1/auth/login",
+  "status": 200,
+  "ms": 237.2,
+  "len": 171,
+  "ctype": "application/json",
+  "body_head": "{\"token\":\"eyJuIjoi6ZmI5oCd5a6HIiwiciI6ImFkbWluIiwidCI6MTc5NzUwMTczNS45MTE4MzgzfQ==.705986789e945559\",\"name\":\"陈思宇\",\"role\":\"admin\",\"label\":\"租户管理员（SaaS）\",\"permissions\":[\"*\"]}",
+  "json": {
+   "token": "eyJuIjoi6ZmI5oCd5a6HIiwiciI6ImFkbWluIiwidCI6MTc5NzUwMTczNS45MTE4MzgzfQ==.705986789e945559",
+   "name": "陈思宇",
+   "role": "admin",
+   "label": "租户管理员（SaaS）",
+   "permissions": [
+    "*"
+   ]
+  }
+ },
+ {
+  "tag": "S2-login-inspector",
+  "method": "POST",
+  "path": "/api/v1/auth/login",
+  "status": 200,
+  "ms": 270.9,
+  "len": 234,
+  "ctype": "application/json",
+  "body_head": "{\"token\":\"eyJuIjoi6ZmI5oCd5a6HIiwiciI6Imluc3BlY3RvciIsInQiOjE3OTc1MDE3MzYuMTgyNjU2OH0=.7ba6c84524a8dbac\",\"name\":\"陈思宇\",\"role\":\"inspector\",\"label\":\"现场验房员（林亦舟）\",\"permissions\":[\"defect:create\",\"defect:read\",\"knowledge:read\",\"locate:run\"]}",
+  "json": {
+   "token": "eyJuIjoi6ZmI5oCd5a6HIiwiciI6Imluc3BlY3RvciIsInQiOjE3OTc1MDE3MzYuMTgyNjU2OH0=.7ba6c84524a8dbac",
+   "name": "陈思宇",
+   "role": "inspector",
+   "label": "现场验房员（林亦舟）",
+   "permissions": [
+    "defect:create",
+    "defect:read",
+    "knowledge:read",
+    "locate:run"
+   ]
+  }
+ },
+ {
+  "tag": "S2-login-rectifier",
+  "method": "POST",
+  "path": "/api/v1/auth/login",
+  "status": 200,
+  "ms": 225.3,
+  "len": 234,
+  "ctype": "application/json",
+  "body_head": "{\"token\":\"eyJuIjoi6ZmI5oCd5a6HIiwiciI6InJlY3RpZmllciIsInQiOjE3OTc1MDE3MzYuNDA3NTIzOX0=.34703b89c61bf62c\",\"name\":\"陈思宇\",\"role\":\"rectifier\",\"label\":\"整改项目专员（唐映秋）\",\"permissions\":[\"defect:read\",\"knowledge:read\",\"locate:run\",\"review:write\"]}",
+  "json": {
+   "token": "eyJuIjoi6ZmI5oCd5a6HIiwiciI6InJlY3RpZmllciIsInQiOjE3OTc1MDE3MzYuNDA3NTIzOX0=.34703b89c61bf62c",
+   "name": "陈思宇",
+   "role": "rectifier",
+   "label": "整改项目专员（唐映秋）",
+   "permissions": [
+    "defect:read",
+    "knowledge:read",
+    "locate:run",
+    "review:write"
+   ]
+  }
+ },
+ {
+  "tag": "S2-login-auditor",
+  "method": "POST",
+  "path": "/api/v1/auth/login",
+  "status": 200,
+  "ms": 218.9,
+  "len": 227,
+  "ctype": "application/json",
+  "body_head": "{\"token\":\"eyJuIjoi6ZmI5oCd5a6HIiwiciI6ImF1ZGl0b3IiLCJ0IjoxNzk3NTAxNzM2LjYyNzI0OX0=.f7bed1e27459f65e\",\"name\":\"陈思宇\",\"role\":\"auditor\",\"label\":\"工程质量经理（傅景）\",\"permissions\":[\"audit:read\",\"defect:read\",\"harness:read\",\"knowledge:read\"]}",
+  "json": {
+   "token": "eyJuIjoi6ZmI5oCd5a6HIiwiciI6ImF1ZGl0b3IiLCJ0IjoxNzk3NTAxNzM2LjYyNzI0OX0=.f7bed1e27459f65e",
+   "name": "陈思宇",
+   "role": "auditor",
+   "label": "工程质量经理（傅景）",
+   "permissions": [
+    "audit:read",
+    "defect:read",
+    "harness:read",
+    "knowledge:read"
+   ]
+  }
+ },
+ {
+  "tag": "S2-login-viewer",
+  "method": "POST",
+  "path": "/api/v1/auth/login",
+  "status": 200,
+  "ms": 221.3,
+  "len": 198,
+  "ctype": "application/json",
+  "body_head": "{\"token\":\"eyJuIjoi6ZmI5oCd5a6HIiwiciI6InZpZXdlciIsInQiOjE3OTc1MDE3MzYuODQ4NTc0fQ==.9d9707ba789fc8d0\",\"name\":\"陈思宇\",\"role\":\"viewer\",\"label\":\"客户 / 只读观察员\",\"permissions\":[\"defect:read\",\"knowledge:read\"]}",
+  "json": {
+   "token": "eyJuIjoi6ZmI5oCd5a6HIiwiciI6InZpZXdlciIsInQiOjE3OTc1MDE3MzYuODQ4NTc0fQ==.9d9707ba789fc8d0",
+   "name": "陈思宇",
+   "role": "viewer",
+   "label": "客户 / 只读观察员",
+   "permissions": [
+    "defect:read",
+    "knowledge:read"
+   ]
+  }
+ },
+ {
+  "tag": "S2-me-admin",
+  "method": "GET",
+  "path": "/api/v1/me",
+  "status": 200,
+  "ms": 194.1,
+  "len": 71,
+  "ctype": "application/json",
+  "body_head": "{\"name\":\"陈思宇\",\"role\":\"admin\",\"label\":\"租户管理员（SaaS）\",\"permissions\":[\"*\"]}",
+  "json": {
+   "name": "陈思宇",
+   "role": "admin",
+   "label": "租户管理员（SaaS）",
+   "permissions": [
+    "*"
+   ]
+  }
+ },
+ {
+  "tag": "S2-me-inspector",
+  "method": "GET",
+  "path": "/api/v1/me",
+  "status": 200,
+  "ms": 207.8,
+  "len": 130,
+  "ctype": "application/json",
+  "body_head": "{\"name\":\"陈思宇\",\"role\":\"inspector\",\"label\":\"现场验房员（林亦舟）\",\"permissions\":[\"defect:create\",\"defect:read\",\"knowledge:read\",\"locate:run\"]}",
+  "json": {
+   "name": "陈思宇",
+   "role": "inspector",
+   "label": "现场验房员（林亦舟）",
+   "permissions": [
+    "defect:create",
+    "defect:read",
+    "knowledge:read",
+    "locate:run"
+   ]
+  }
+ },
+ {
+  "tag": "S2-me-rectifier",
+  "method": "GET",
+  "path": "/api/v1/me",
+  "status": 200,
+  "ms": 185.3,
+  "len": 130,
+  "ctype": "application/json",
+  "body_head": "{\"name\":\"陈思宇\",\"role\":\"rectifier\",\"label\":\"整改项目专员（唐映秋）\",\"permissions\":[\"defect:read\",\"knowledge:read\",\"locate:run\",\"review:write\"]}",
+  "json": {
+   "name": "陈思宇",
+   "role": "rectifier",
+   "label": "整改项目专员（唐映秋）",
+   "permissions": [
+    "defect:read",
+    "knowledge:read",
+    "locate:run",
+    "review:write"
+   ]
+  }
+ },
+ {
+  "tag": "S2-me-auditor",
+  "method": "GET",
+  "path": "/api/v1/me",
+  "status": 200,
+  "ms": 165.4,
+  "len": 127,
+  "ctype": "application/json",
+  "body_head": "{\"name\":\"陈思宇\",\"role\":\"auditor\",\"label\":\"工程质量经理（傅景）\",\"permissions\":[\"audit:read\",\"defect:read\",\"harness:read\",\"knowledge:read\"]}",
+  "json": {
+   "name": "陈思宇",
+   "role": "auditor",
+   "label": "工程质量经理（傅景）",
+   "permissions": [
+    "audit:read",
+    "defect:read",
+    "harness:read",
+    "knowledge:read"
+   ]
+  }
+ },
+ {
+  "tag": "S2-me-viewer",
+  "method": "GET",
+  "path": "/api/v1/me",
+  "status": 200,
+  "ms": 207.4,
+  "len": 98,
+  "ctype": "application/json",
+  "body_head": "{\"name\":\"陈思宇\",\"role\":\"viewer\",\"label\":\"客户 / 只读观察员\",\"permissions\":[\"defect:read\",\"knowledge:read\"]}",
+  "json": {
+   "name": "陈思宇",
+   "role": "viewer",
+   "label": "客户 / 只读观察员",
+   "permissions": [
+    "defect:read",
+    "knowledge:read"
+   ]
+  }
+ },
+ {
+  "tag": "S2-1",
+  "method": "GET",
+  "path": "/api/v1/defects",
+  "status": 200,
+  "ms": 178.7,
+  "len": 3542,
+  "ctype": "application/json",
+  "body_head": "{\"items\":[{\"defect_id\":\"D-1001\",\"master_id\":\"BU-20261101-001\",\"unit\":\"7栋-1802\",\"description\":\"客厅电视墙有裂纹，照片拍的是整面墙\",\"photo_ids\":[\"P-1001-a\",\"P-1001-b\"],\"floorplan_version\":\"floorplan-v3\",\"source_system\":\"交付验房\",\"data_version\":2,\"snapshot_at\":\"2026-11-12T09:00:00+08:00\",\"reverify\":{\"authorized\":true,\"result\":\"pass\",\"at\":\"2026-11-11T15:20:00+08:00\"},\"work_orders\":[{\"order_id\":\"W-2001\",\"status\":\"done\",\"assignee\":\"分包-A\"}],\"attachments_complete\":true,\"rule_versions\":[\"v2.1\"],\"system_available\":true,\"handover\":{\"five_elements\":true,\"confirmed_by_receiver\":true},\"expected_part\":\"LR-01\"},{\"defect_id\":\"D-1",
+  "json": {
+   "items": [
+    {
+     "defect_id": "D-1001",
+     "master_id": "BU-20261101-001",
+     "unit": "7栋-1802",
+     "description": "客厅电视墙有裂纹，照片拍的是整面墙",
+     "photo_ids": [
+      "P-1001-a",
+      "P-1001-b"
+     ],
+     "floorplan_version": "floorplan-v3",
+     "source_system": "交付验房",
+     "data_version": 2,
+     "snapshot_at": "2026-11-12T09:00:00+08:00",
+     "reverify": {
+      "authorized": true,
+      "result": "pass",
+      "at": "2026-11-11T15:20:00+08:00"
+     },
+     "work_orders": [
+      {
+       "order_id": "W-2001",
+       "status": "done",
+       "assignee": "分包-A"
+      }
+     ],
+     "attachments_complete": true,
+     "rule_versions": [
+      "v2.1"
+     ],
+     "system_available": true,
+     "handover": {
+      "five_elements": true,
+      "confirmed_by_receiver": true
+     },
+     "expected_part": "LR-01"
+    },
+    {
+     "defect_id": "D-1002",
+     "master_id": "BU-20261101-002",
+     "unit": "7栋-1803",
+     "description": "主卧窗台渗水，照片只拍到窗框局部",
+     "photo_ids": [
+      "P-1002-a"
+     ],
+     "floorplan_version": "floorplan-v3",
+     "source_system": "交付验房",
+     "data_version": 1,
+     "snapshot_at": "2026-11-12T09:00:00+08:00",
+     "reverify": {
+      "authorized": true,
+      "result": "pass",
+      "at": "2026-11-11T16:00:00+08:00"
+     },
+     "work_orders": [
+      {
+       "order_id": "W-2002",
+       "status": "done",
+       "assignee": "分包-B"
+      }
+     ],
+     "attachments_complete": true,
+     "rule_versions": [
+      "v2.1"
+     ],
+     "system_available": true,
+     "handover": {
+      "five_elements": true,
+      "confirmed_by_receiver": true
+     },
+     "expected_part": "MB-01"
+    },
+    {
+     "defect_id": "D-1003",
+     "master_id": "BU-20261101-003",
+     "unit": "7栋-1805",
+     "description": "卫生间地漏返味",
+     "photo_ids": [
+      "P-1003-a"
+     ],
+     "floorplan_version": "floorplan-v3",
+     "source_system": "工程工单",
+     "data_version": 3,
+     "snapshot_at": "2026-11-12T08:00:00+08:00",
+     "reverify": {
+      "authorized": false,
+      "result": null,
+      "at": null
+     },
+     "work_orders": [
+      {
+       "order_id": "W-2003",
+       "status": "closed",
+       "assignee": "分包-C"
+      }
+     ],
+     "attachments_complete": true,
+     "rule_versions": [
+      "v2.1"
+     ],
+     "system_available": true,
+     "handover": {
+      "five_elements": true,
+      "confirmed_by_receiver": true
+     },
+     "expected_part": "BA-01"
+    },
+    {
+     "defect_id": "D-1004",
+     "master_id": "BU-20261101-004",
+     "unit": "7栋-1901",
+     "description": "厨房橱柜门板划伤（描述写厨房，照片为客厅）",
+     "photo_ids": [
+      "P-1004-a"
+     ],
+     "floorplan_version": "floorplan-v3",
+     "source_system": "交付验房",
+     "data_version": 1,
+     "snapshot_at": "2026-11-12T09:00:00+08:00",
+     "reverify": {
+      "authorized": true,
+      "result": "pass",
+      "at": "2026-11-11T17:00:00+08:00"
+     },
+     "work_orders": [
+      {
+       "order_id": "W-2004",
+       "status": "done",
+       "assignee": "分包-A"
+      }
+     ],
+     "attachments_complete": true,
+     "rule_versions": [
+      "v2.1"
+     ],
+     "system_available": true,
+     "handover": {
+      "five_elements": true,
+      "confirmed_by_receiver": true
+     },
+     "expected_part": "KT-01"
+    },
+    {
+     "defect_id": "D-1005",
+     "master_id": "BU-20261101-005",
+     "unit": "7栋-1902",
+     "description": "阳台推拉门轨道卡滞",
+     "photo_ids": [
+      "P-1005-a"
+     ],
+     "floorplan_version": "floorplan-v3",
+     "source_system": "交付验房",
+     "data_version": 1,
+     "snapshot_at": "2026-11-12T09:00:00+08:00",
+     "reverify": {
+      "authorized": true,
+      "result": "pass",
+      "at": "2026-11-11T18:00:00+08:00"
+     },
+     "work_orders": [
+      {
+       "order_id": "W-2005",
+       "status": "done",
+       "assignee": "分包-D"
+      },
+      {
+       "order_id": "W-2006",
+       "status": "done",
+       "assignee": "分包-D"
+      }
+     ],
+     "attachments_complete": false,
+     "rule_versions": [
+      "v2.0",
+      "v2.1"
+     ],
+     "system_available": true,
+     "handover": {
+      "five_elements": true,
+      "confirmed_by_receiver": false
+     },
+     "expected_part": "BL-01"
+    },
+    {
+     "defect_id": "D-1006",
+     "master_id": "BU-20261101-006",
+     "unit": "7栋-1903",
+     "description": "玄关鞋柜背板松动",
+     "photo_ids": [
+      "P-1006-a"
+     ],
+     "floorplan_version": "floorplan-v3",
+     "source_system": "客户服务平台",
+     "data_version": 1,
+     "snapshot_at": "2026-11-12T07:00:00+08:00",
+     "reverify": {
+      "authorized": true,
+      "result": "pass",
+      "at": "2026-11-11T19:00:00+08:00"
+     },
+     "work_orders": [
+      {
+       "order_id": "W-2007",
+       "status": "done",
+       "assignee": "分包-E"
+      }
+     ],
+     "attachments_complete": true,
+     "rule_versions": [
+      "v2.1"
+     ],
+     "system_available": false,
+     "handover": {
+      "five_elements": true,
+      "confirmed_by_receiver": true
+     },
+     "expected_part": "EN-01"
+    }
+   ],
+   "summary": {
+    "defect_count": 6,
+    "master_id_count": 6,
+    "work_order_total": 7,
+    "dedupe_note": "按主编号统计，避免一缺陷多工单导致复验通过率重复计数（f31/f33/f53）"
+   }
+  }
+ },
+ {
+  "tag": "S2-2",
+  "method": "POST",
+  "path": "/api/v1/defects",
+  "status": 201,
+  "ms": 182.0,
+  "len": 552,
+  "ctype": "application/json",
+  "body_head": "{\"created\":{\"defect_id\":\"D-1007\",\"master_id\":\"BU-20261101-007\",\"unit\":\"7栋-2001\",\"description\":\"入户门门锁闭合不严，门缝透光\",\"photo_ids\":[\"P-2001-a\"],\"floorplan_version\":\"floorplan-v3\",\"source_system\":\"交付验房\",\"data_version\":1,\"snapshot_at\":\"2026-11-19T09:00:00+08:00\",\"reverify\":{\"authorized\":false,\"result\":null,\"at\":null},\"work_orders\":[],\"attachments_complete\":true,\"rule_versions\":[\"v2.1\"],\"system_available\":true,\"handover\":{\"five_elements\":false,\"confirmed_by_receiver\":false},\"expected_part\":null},\"operator\":\"陈思宇\",\"note\":\"新登记缺陷未复验、无工单；关单仍由人工按现有流程执行（f11/f32）\"}",
+  "json": {
+   "created": {
+    "defect_id": "D-1007",
+    "master_id": "BU-20261101-007",
+    "unit": "7栋-2001",
+    "description": "入户门门锁闭合不严，门缝透光",
+    "photo_ids": [
+     "P-2001-a"
+    ],
+    "floorplan_version": "floorplan-v3",
+    "source_system": "交付验房",
+    "data_version": 1,
+    "snapshot_at": "2026-11-19T09:00:00+08:00",
+    "reverify": {
+     "authorized": false,
+     "result": null,
+     "at": null
+    },
+    "work_orders": [],
+    "attachments_complete": true,
+    "rule_versions": [
+     "v2.1"
+    ],
+    "system_available": true,
+    "handover": {
+     "five_elements": false,
+     "confirmed_by_receiver": false
+    },
+    "expected_part": null
+   },
+   "operator": "陈思宇",
+   "note": "新登记缺陷未复验、无工单；关单仍由人工按现有流程执行（f11/f32）"
+  }
+ },
+ {
+  "tag": "S2-3-越权新增",
+  "method": "POST",
+  "path": "/api/v1/defects",
+  "status": 403,
+  "ms": 246.5,
+  "len": 40,
+  "ctype": "application/json",
+  "body_head": "{\"detail\":\"角色 viewer 无权限 defect:create\"}",
+  "json": {
+   "detail": "角色 viewer 无权限 defect:create"
+  }
+ },
+ {
+  "tag": "S2-3b-无令牌新增",
+  "method": "POST",
+  "path": "/api/v1/defects",
+  "status": 401,
+  "ms": 239.7,
+  "len": 25,
+  "ctype": "application/json",
+  "body_head": "{\"detail\":\"Token 无效或已过期\"}",
+  "json": {
+   "detail": "Token 无效或已过期"
+  }
+ },
+ {
+  "tag": "S6-无效token",
+  "method": "GET",
+  "path": "/api/v1/me",
+  "status": 401,
+  "ms": 210.9,
+  "len": 25,
+  "ctype": "application/json",
+  "body_head": "{\"detail\":\"Token 无效或已过期\"}",
+  "json": {
+   "detail": "Token 无效或已过期"
+  }
+ },
+ {
+  "tag": "S2-3c",
+  "method": "GET",
+  "path": "/api/v1/me",
+  "status": 401,
+  "ms": 221.3,
+  "len": 25,
+  "ctype": "application/json",
+  "body_head": "{\"detail\":\"Token 无效或已过期\"}",
+  "json": {
+   "detail": "Token 无效或已过期"
+  }
+ },
+ {
+  "tag": "S5-0-未locate查审计",
+  "method": "GET",
+  "path": "/api/v1/defects/D-1007/audit",
+  "status": 404,
+  "ms": 199.9,
+  "len": 67,
+  "ctype": "application/json",
+  "body_head": "{\"detail\":{\"code\":\"AUDIT_NOT_READY\",\"msg\":\"尚未生成审计记录，请先调用 /locate\"}}",
+  "json": {
+   "detail": {
+    "code": "AUDIT_NOT_READY",
+    "msg": "尚未生成审计记录，请先调用 /locate"
+   }
+  }
+ },
+ {
+  "tag": "S5-1-locate",
+  "method": "POST",
+  "path": "/api/v1/defects/D-1001/locate",
+  "status": 200,
+  "ms": 188.4,
+  "len": 793,
+  "ctype": "application/json",
+  "body_head": "{\"defect_id\":\"D-1001\",\"unit\":\"7栋-1802\",\"suggestion_or_prompt\":{\"part_code\":\"LR-01\",\"part_name\":\"客厅\",\"confidence\":0.65,\"hits\":[\"客厅\",\"厅\",\"电视墙\"],\"alternatives\":[],\"needs_confirmation\":true,\"fact_refs\":[\"f10\",\"f15\",\"f42\"],\"mode\":\"rule\",\"defect_id\":\"D-1001\",\"unit\":\"7栋-1802\",\"photo_ids\":[\"P-1001-a\",\"P-1001-b\"],\"photo_description_mismatch\":true,\"repair_note\":\"核对客厅顶面与电视墙交接处\",\"floorplan_version\":\"floorplan-v3\",\"snapshot_at\":\"2026-11-12T09:00:00+08:00\"},\"red_lines\":[],\"handover_complete\":true,\"decision\":\"候选建议待人工确认（f15/f22）\",\"audit\":{\"业务编号\":\"BU-20261101-001\",\"资料版本\":2,\"事实引用\":[\"f45\",\"f10\",\"f15\",\"f42\"],\"建议结",
+  "json": {
+   "defect_id": "D-1001",
+   "unit": "7栋-1802",
+   "suggestion_or_prompt": {
+    "part_code": "LR-01",
+    "part_name": "客厅",
+    "confidence": 0.65,
+    "hits": [
+     "客厅",
+     "厅",
+     "电视墙"
+    ],
+    "alternatives": [],
+    "needs_confirmation": true,
+    "fact_refs": [
+     "f10",
+     "f15",
+     "f42"
+    ],
+    "mode": "rule",
+    "defect_id": "D-1001",
+    "unit": "7栋-1802",
+    "photo_ids": [
+     "P-1001-a",
+     "P-1001-b"
+    ],
+    "photo_description_mismatch": true,
+    "repair_note": "核对客厅顶面与电视墙交接处",
+    "floorplan_version": "floorplan-v3",
+    "snapshot_at": "2026-11-12T09:00:00+08:00"
+   },
+   "red_lines": [],
+   "handover_complete": true,
+   "decision": "候选建议待人工确认（f15/f22）",
+   "audit": {
+    "业务编号": "BU-20261101-001",
+    "资料版本": 2,
+    "事实引用": [
+     "f45",
+     "f10",
+     "f15",
+     "f42"
+    ],
+    "建议结果": {
+     "defect_id": "D-1001",
+     "location": "LR-01",
+     "confidence": 0.65,
+     "needs_confirmation": true,
+     "red_lines": [],
+     "snapshot_at": "2026-11-12T09:00:00+08:00"
+    },
+    "人工改动": "待人工填写",
+    "签核人": "待人工填写"
+   },
+   "operator": "陈思宇"
+  }
+ },
+ {
+  "tag": "S5-1b-locate-prompt",
+  "method": "POST",
+  "path": "/api/v1/defects/D-1001/locate?mode=prompt",
+  "status": 200,
+  "ms": 202.0,
+  "len": 1470,
+  "ctype": "application/json",
+  "body_head": "{\"defect_id\":\"D-1001\",\"unit\":\"7栋-1802\",\"suggestion_or_prompt\":{\"mode\":\"prompt\",\"defect_id\":\"D-1001\",\"prompt\":\"【来源追溯】\\n- 输入材料：property-handover/01-业务挖掘 + 02-访谈记录 + 03-现场调研分析 + 04-项目原有资料\\n- 事实编号体系：f00–f55，见 property-handover/02-访谈记录/访谈事实编号索引.md\\n- 提示词来源与产出映射：property-handover/07-智能体提示词/提示词来源追溯表.md\\n- 数据性质：合成训练场景，全部结论为待验证假设\\n\\n你是「交房缺陷与整改协同」试点的只读定位辅助助手。\\n任务：根据缺陷描述与照片元数据，给出户型部位候选与返工位置提示。\\n\\n【输入】\\n- 缺陷编号：D-1001\\n- 户号：7栋-1802\\n- 描述：客厅电视墙有裂纹，照片拍的是整面墙\\n- 照片引用：P-1001-a, P-1001-b\\n- 户型图版本：floorplan-v3\\n- 资料版本：2\\n- 快照时间：2026-11-12T09:00:00+08:00\\n- 可选部位：LR-01=客厅(客厅/厅/沙发), MB-01=主卧(主卧/主房/床头), BR-02=次卧(次卧/客",
+  "json": {
+   "defect_id": "D-1001",
+   "unit": "7栋-1802",
+   "suggestion_or_prompt": {
+    "mode": "prompt",
+    "defect_id": "D-1001",
+    "prompt": "【来源追溯】\n- 输入材料：property-handover/01-业务挖掘 + 02-访谈记录 + 03-现场调研分析 + 04-项目原有资料\n- 事实编号体系：f00–f55，见 property-handover/02-访谈记录/访谈事实编号索引.md\n- 提示词来源与产出映射：property-handover/07-智能体提示词/提示词来源追溯表.md\n- 数据性质：合成训练场景，全部结论为待验证假设\n\n你是「交房缺陷与整改协同」试点的只读定位辅助助手。\n任务：根据缺陷描述与照片元数据，给出户型部位候选与返工位置提示。\n\n【输入】\n- 缺陷编号：D-1001\n- 户号：7栋-1802\n- 描述：客厅电视墙有裂纹，照片拍的是整面墙\n- 照片引用：P-1001-a, P-1001-b\n- 户型图版本：floorplan-v3\n- 资料版本：2\n- 快照时间：2026-11-12T09:00:00+08:00\n- 可选部位：LR-01=客厅(客厅/厅/沙发), MB-01=主卧(主卧/主房/床头), BR-02=次卧(次卧/客房/儿童房), KT-01=厨房(厨房/橱柜/灶台), BA-01=卫生间(卫生间/浴室/马桶), BL-01=阳台(阳台/晾衣/推拉门), EN-01=玄关(玄关/入户/鞋柜)\n\n【输出要求】\n1. 只输出 JSON，字段：part_code, part_name, confidence, evidence_text, needs_confirmation, repair_note。\n2. evidence_text 必须逐字引用输入中的描述或照片信息，不得编造。\n3. needs_confirmation 恒为 true；本助手不确认部位、不关单、不改状态。\n4. 若描述与照片互相矛盾，或匹配不到部位，必须输出 UNKNOWN 并写明「转人工核对」。\n5. 每条判断末尾附事实编号：f10（照片—部位错配）、f15（错误不覆盖原记录）、f42（98% 口径未定）。\n6. 98% 是缺陷定位准确率，判定人与样本量尚未核实，不得声称达到任何准确率。\n\n【禁止】\n- 不生成关单、赔偿、责任认定、客户答复等结论。\n- 不覆盖原记录；建议须与原记录并列展示。\n",
+    "note": "本模式仅输出提示词；模型返回仍须人工确认（f15/f22），不得自动关单。"
+   },
+   "red_lines": [],
+   "handover_complete": true,
+   "decision": "候选建议待人工确认（f15/f22）",
+   "audit": {
+    "业务编号": "BU-20261101-001",
+    "资料版本": 2,
+    "事实引用": [
+     "f45"
+    ],
+    "建议结果": {
+     "defect_id": "D-1001",
+     "location": null,
+     "confidence": null,
+     "needs_confirmation": true,
+     "red_lines": [],
+     "snapshot_at": "2026-11-12T09:00:00+08:00"
+    },
+    "人工改动": "待人工填写",
+    "签核人": "待人工填写"
+   },
+   "operator": "陈思宇"
+  }
+ },
+ {
+  "tag": "S6-不存在缺陷locate",
+  "method": "POST",
+  "path": "/api/v1/defects/D-9999/locate",
+  "status": 404,
+  "ms": 183.6,
+  "len": 18,
+  "ctype": "application/json",
+  "body_head": "{\"detail\":\"缺陷不存在\"}",
+  "json": {
+   "detail": "缺陷不存在"
+  }
+ },
+ {
+  "tag": "S2-4-viewer不可locate",
+  "method": "POST",
+  "path": "/api/v1/defects/D-1002/locate",
+  "status": 403,
+  "ms": 162.4,
+  "len": 37,
+  "ctype": "application/json",
+  "body_head": "{\"detail\":\"角色 viewer 无权限 locate:run\"}",
+  "json": {
+   "detail": "角色 viewer 无权限 locate:run"
+  }
+ },
+ {
+  "tag": "S5-2-空note",
+  "method": "POST",
+  "path": "/api/v1/defects/D-1001/review",
+  "status": 422,
+  "ms": 238.2,
+  "len": 144,
+  "ctype": "application/json",
+  "body_head": "{\"detail\":[{\"type\":\"string_too_short\",\"loc\":[\"body\",\"note\"],\"msg\":\"String should have at least 1 character\",\"input\":\"\",\"ctx\":{\"min_length\":1}}]}",
+  "json": {
+   "detail": [
+    {
+     "type": "string_too_short",
+     "loc": [
+      "body",
+      "note"
+     ],
+     "msg": "String should have at least 1 character",
+     "input": "",
+     "ctx": {
+      "min_length": 1
+     }
+    }
+   ]
+  }
+ },
+ {
+  "tag": "S5-2b-blanknote",
+  "method": "POST",
+  "path": "/api/v1/defects/D-1001/review",
+  "status": 422,
+  "ms": 209.2,
+  "len": 123,
+  "ctype": "application/json",
+  "body_head": "{\"detail\":[{\"type\":\"value_error\",\"loc\":[\"body\",\"note\"],\"msg\":\"Value error, 人工改动说明不能为空白\",\"input\":\"   \",\"ctx\":{\"error\":{}}}]}",
+  "json": {
+   "detail": [
+    {
+     "type": "value_error",
+     "loc": [
+      "body",
+      "note"
+     ],
+     "msg": "Value error, 人工改动说明不能为空白",
+     "input": "   ",
+     "ctx": {
+      "error": {}
+     }
+    }
+   ]
+  }
+ },
+ {
+  "tag": "S5-2c-inspector无review权",
+  "method": "POST",
+  "path": "/api/v1/defects/D-1001/review",
+  "status": 403,
+  "ms": 223.1,
+  "len": 42,
+  "ctype": "application/json",
+  "body_head": "{\"detail\":\"角色 inspector 无权限 review:write\"}",
+  "json": {
+   "detail": "角色 inspector 无权限 review:write"
+  }
+ },
+ {
+  "tag": "S5-3-review",
+  "method": "POST",
+  "path": "/api/v1/defects/D-1001/review",
+  "status": 200,
+  "ms": 223.6,
+  "len": 216,
+  "ctype": "application/json",
+  "body_head": "{\"defect_id\":\"D-1001\",\"business_id\":\"BU-20261101-001\",\"decision\":\"采纳\",\"human_change\":\"复核现场照片与户型图一致，采纳定位建议（人工确认）\",\"reviewer\":\"陈思宇\",\"role\":\"rectifier\",\"fact_refs\":[\"f22\",\"f45\"],\"note\":\"人工复核已留痕；本接口不修改缺陷状态、不关单（f32/f40）\"}",
+  "json": {
+   "defect_id": "D-1001",
+   "business_id": "BU-20261101-001",
+   "decision": "采纳",
+   "human_change": "复核现场照片与户型图一致，采纳定位建议（人工确认）",
+   "reviewer": "陈思宇",
+   "role": "rectifier",
+   "fact_refs": [
+    "f22",
+    "f45"
+   ],
+   "note": "人工复核已留痕；本接口不修改缺陷状态、不关单（f32/f40）"
+  }
+ },
+ {
+  "tag": "S5-4-audit",
+  "method": "GET",
+  "path": "/api/v1/defects/D-1001/audit",
+  "status": 200,
+  "ms": 200.7,
+  "len": 244,
+  "ctype": "application/json",
+  "body_head": "{\"业务编号\":\"BU-20261101-001\",\"资料版本\":2,\"事实引用\":[\"f45\"],\"建议结果\":{\"defect_id\":\"D-1001\",\"location\":null,\"confidence\":null,\"needs_confirmation\":true,\"red_lines\":[],\"snapshot_at\":\"2026-11-12T09:00:00+08:00\"},\"人工改动\":\"复核现场照片与户型图一致，采纳定位建议（人工确认）\",\"签核人\":\"陈思宇\"}",
+  "json": {
+   "业务编号": "BU-20261101-001",
+   "资料版本": 2,
+   "事实引用": [
+    "f45"
+   ],
+   "建议结果": {
+    "defect_id": "D-1001",
+    "location": null,
+    "confidence": null,
+    "needs_confirmation": true,
+    "red_lines": [],
+    "snapshot_at": "2026-11-12T09:00:00+08:00"
+   },
+   "人工改动": "复核现场照片与户型图一致，采纳定位建议（人工确认）",
+   "签核人": "陈思宇"
+  }
+ },
+ {
+  "tag": "S5-4b-audit越权",
+  "method": "GET",
+  "path": "/api/v1/defects/D-1001/audit",
+  "status": 403,
+  "ms": 255.2,
+  "len": 37,
+  "ctype": "application/json",
+  "body_head": "{\"detail\":\"角色 viewer 无权限 audit:read\"}",
+  "json": {
+   "detail": "角色 viewer 无权限 audit:read"
+  }
+ },
+ {
+  "tag": "S6-1-空描述",
+  "method": "POST",
+  "path": "/api/v1/defects",
+  "status": 422,
+  "ms": 253.3,
+  "len": 151,
+  "ctype": "application/json",
+  "body_head": "{\"detail\":[{\"type\":\"string_too_short\",\"loc\":[\"body\",\"description\"],\"msg\":\"String should have at least 1 character\",\"input\":\"\",\"ctx\":{\"min_length\":1}}]}",
+  "json": {
+   "detail": [
+    {
+     "type": "string_too_short",
+     "loc": [
+      "body",
+      "description"
+     ],
+     "msg": "String should have at least 1 character",
+     "input": "",
+     "ctx": {
+      "min_length": 1
+     }
+    }
+   ]
+  }
+ },
+ {
+  "tag": "S6-1b-全空白描述",
+  "method": "POST",
+  "path": "/api/v1/defects",
+  "status": 422,
+  "ms": 232.6,
+  "len": 128,
+  "ctype": "application/json",
+  "body_head": "{\"detail\":[{\"type\":\"value_error\",\"loc\":[\"body\",\"description\"],\"msg\":\"Value error, 缺陷描述不能为空白\",\"input\":\"   \",\"ctx\":{\"error\":{}}}]}",
+  "json": {
+   "detail": [
+    {
+     "type": "value_error",
+     "loc": [
+      "body",
+      "description"
+     ],
+     "msg": "Value error, 缺陷描述不能为空白",
+     "input": "   ",
+     "ctx": {
+      "error": {}
+     }
+    }
+   ]
+  }
+ },
+ {
+  "tag": "S6-2-非法户号",
+  "method": "POST",
+  "path": "/api/v1/defects",
+  "status": 422,
+  "ms": 209.9,
+  "len": 229,
+  "ctype": "application/json",
+  "body_head": "{\"detail\":[{\"type\":\"string_pattern_mismatch\",\"loc\":[\"body\",\"unit\"],\"msg\":\"String should match pattern '^[\\\\u4e00-\\\\u9fa5A-Za-z0-9\\\\-栋单元室号梯队层]+$'\",\"input\":\"../../etc\",\"ctx\":{\"pattern\":\"^[\\\\u4e00-\\\\u9fa5A-Za-z0-9\\\\-栋单元室号梯队层]+$\"}}]}",
+  "json": {
+   "detail": [
+    {
+     "type": "string_pattern_mismatch",
+     "loc": [
+      "body",
+      "unit"
+     ],
+     "msg": "String should match pattern '^[\\u4e00-\\u9fa5A-Za-z0-9\\-栋单元室号梯队层]+$'",
+     "input": "../../etc",
+     "ctx": {
+      "pattern": "^[\\u4e00-\\u9fa5A-Za-z0-9\\-栋单元室号梯队层]+$"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "tag": "S6-2b-超长描述",
+  "method": "POST",
+  "path": "/api/v1/defects",
+  "status": 422,
+  "ms": 199.9,
+  "len": 2157,
+  "ctype": "application/json",
+  "body_head": "{\"detail\":[{\"type\":\"string_too_long\",\"loc\":[\"body\",\"description\"],\"msg\":\"String should have at most 2000 characters\",\"input\":\"长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长",
+  "json": {
+   "detail": [
+    {
+     "type": "string_too_long",
+     "loc": [
+      "body",
+      "description"
+     ],
+     "msg": "String should have at most 2000 characters",
+     "input": "长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长",
+     "ctx": {
+      "max_length": 2000
+     }
+    }
+   ]
+  }
+ },
+ {
+  "tag": "S6-2c-短户号",
+  "method": "POST",
+  "path": "/api/v1/defects",
+  "status": 422,
+  "ms": 220.0,
+  "len": 146,
+  "ctype": "application/json",
+  "body_head": "{\"detail\":[{\"type\":\"string_too_short\",\"loc\":[\"body\",\"unit\"],\"msg\":\"String should have at least 3 characters\",\"input\":\"7\",\"ctx\":{\"min_length\":3}}]}",
+  "json": {
+   "detail": [
+    {
+     "type": "string_too_short",
+     "loc": [
+      "body",
+      "unit"
+     ],
+     "msg": "String should have at least 3 characters",
+     "input": "7",
+     "ctx": {
+      "min_length": 3
+     }
+    }
+   ]
+  }
+ },
+ {
+  "tag": "S6-3-空检索词",
+  "method": "GET",
+  "path": "/api/v1/knowledge/search?q=",
+  "status": 200,
+  "ms": 198.7,
+  "len": 98,
+  "ctype": "application/json",
+  "body_head": "{\"query\":\"\",\"corpus_size\":63,\"total_hits\":0,\"results\":[],\"note\":\"本地合成语料检索，无模型调用；命中片段均附来源文件与事实编号。\"}",
+  "json": {
+   "query": "",
+   "corpus_size": 63,
+   "total_hits": 0,
+   "results": [],
+   "note": "本地合成语料检索，无模型调用；命中片段均附来源文件与事实编号。"
+  }
+ },
+ {
+  "tag": "S6-3b-topk0",
+  "method": "GET",
+  "path": "/api/v1/knowledge/search?q=%E7%BA%A2%E7%BA%BF&top_k=0",
+  "status": 422,
+  "ms": 153.8,
+  "len": 144,
+  "ctype": "application/json",
+  "body_head": "{\"detail\":[{\"type\":\"greater_than_equal\",\"loc\":[\"query\",\"top_k\"],\"msg\":\"Input should be greater than or equal to 1\",\"input\":\"0\",\"ctx\":{\"ge\":1}}]}",
+  "json": {
+   "detail": [
+    {
+     "type": "greater_than_equal",
+     "loc": [
+      "query",
+      "top_k"
+     ],
+     "msg": "Input should be greater than or equal to 1",
+     "input": "0",
+     "ctx": {
+      "ge": 1
+     }
+    }
+   ]
+  }
+ },
+ {
+  "tag": "S6-3c-topk21",
+  "method": "GET",
+  "path": "/api/v1/knowledge/search?q=%E7%BA%A2%E7%BA%BF&top_k=21",
+  "status": 422,
+  "ms": 173.0,
+  "len": 141,
+  "ctype": "application/json",
+  "body_head": "{\"detail\":[{\"type\":\"less_than_equal\",\"loc\":[\"query\",\"top_k\"],\"msg\":\"Input should be less than or equal to 20\",\"input\":\"21\",\"ctx\":{\"le\":20}}]}",
+  "json": {
+   "detail": [
+    {
+     "type": "less_than_equal",
+     "loc": [
+      "query",
+      "top_k"
+     ],
+     "msg": "Input should be less than or equal to 20",
+     "input": "21",
+     "ctx": {
+      "le": 20
+     }
+    }
+   ]
+  }
+ },
+ {
+  "tag": "S6-3d-无token检索",
+  "method": "GET",
+  "path": "/api/v1/knowledge/search?q=%E7%BA%A2%E7%BA%BF",
+  "status": 401,
+  "ms": 133.4,
+  "len": 25,
+  "ctype": "application/json",
+  "body_head": "{\"detail\":\"Token 无效或已过期\"}",
+  "json": {
+   "detail": "Token 无效或已过期"
+  }
+ },
+ {
+  "tag": "S6-x",
+  "method": "GET",
+  "path": "/api/v1/defects/D-1001/audit",
+  "status": 200,
+  "ms": 209.9,
+  "len": 244,
+  "ctype": "application/json",
+  "body_head": "{\"业务编号\":\"BU-20261101-001\",\"资料版本\":2,\"事实引用\":[\"f45\"],\"建议结果\":{\"defect_id\":\"D-1001\",\"location\":null,\"confidence\":null,\"needs_confirmation\":true,\"red_lines\":[],\"snapshot_at\":\"2026-11-12T09:00:00+08:00\"},\"人工改动\":\"复核现场照片与户型图一致，采纳定位建议（人工确认）\",\"签核人\":\"陈思宇\"}",
+  "json": {
+   "业务编号": "BU-20261101-001",
+   "资料版本": 2,
+   "事实引用": [
+    "f45"
+   ],
+   "建议结果": {
+    "defect_id": "D-1001",
+    "location": null,
+    "confidence": null,
+    "needs_confirmation": true,
+    "red_lines": [],
+    "snapshot_at": "2026-11-12T09:00:00+08:00"
+   },
+   "人工改动": "复核现场照片与户型图一致，采纳定位建议（人工确认）",
+   "签核人": "陈思宇"
+  }
+ },
+ {
+  "tag": "S6-4-mode非法",
+  "method": "POST",
+  "path": "/api/v1/defects/D-1001/locate?mode=bad",
+  "status": 422,
+  "ms": 192.7,
+  "len": 174,
+  "ctype": "application/json",
+  "body_head": "{\"detail\":[{\"type\":\"string_pattern_mismatch\",\"loc\":[\"query\",\"mode\"],\"msg\":\"String should match pattern '^(rule|prompt)$'\",\"input\":\"bad\",\"ctx\":{\"pattern\":\"^(rule|prompt)$\"}}]}",
+  "json": {
+   "detail": [
+    {
+     "type": "string_pattern_mismatch",
+     "loc": [
+      "query",
+      "mode"
+     ],
+     "msg": "String should match pattern '^(rule|prompt)$'",
+     "input": "bad",
+     "ctx": {
+      "pattern": "^(rule|prompt)$"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "tag": "S4-1-知识库内",
+  "method": "POST",
+  "path": "/api/v1/llm/answer?q=%E4%BA%A4%E4%BB%98%E9%AA%8C%E6%94%B6%E7%9A%84%E7%BA%A2%E7%BA%BF%E6%9C%89%E5%93%AA%E4%BA%9B%EF%BC%9F&top_k=4",
+  "status": 200,
+  "ms": 172.4,
+  "len": 785,
+  "ctype": "application/json",
+  "body_head": "{\"backend\":\"rules\",\"answer\":\"（规则模式）未设置 FDE_OLLAMA_MODEL；以下为检索片段，请人工归纳确认。\",\"contexts\":[{\"text\":\"立项由交付总经理推动；工程质量经理可以因关键风险否决上线，客户关系主管参与服务结果验收。\",\"source\":\"访谈事实编号索引.md\",\"fact_id\":\"f04\",\"kind\":\"访谈事实\",\"role\":\"顾明岚\",\"score\":0.1068,\"evidence\":\"交付 验收\"},{\"text\":\"我们正在使用交付验房系统、工程工单与客户服务平台，各系统账号权限独立维护，业务状态尚没有统一视图。\",\"source\":\"访谈事实编号索引.md\",\"fact_id\":\"f30\",\"kind\":\"访谈事实\",\"role\":\"秦芮\",\"score\":0.1017,\"evidence\":\"交付 付验\"},{\"text\":\"可读缺陷与状态，不自动确认交付或关闭争议工单\",\"source\":\"访谈事实编号索引.md\",\"fact_id\":\"f32\",\"kind\":\"访谈事实\",\"role\":\"秦芮\",\"score\":0.0745,\"evidence\":\"交付\"},{\"text\":\"交付后重复缺陷占 18%，目标 7%；平均整改 14 天降到 8 天\",\"source\":\"访谈事实编号索引.md\",",
+  "json": {
+   "backend": "rules",
+   "answer": "（规则模式）未设置 FDE_OLLAMA_MODEL；以下为检索片段，请人工归纳确认。",
+   "contexts": [
+    {
+     "text": "立项由交付总经理推动；工程质量经理可以因关键风险否决上线，客户关系主管参与服务结果验收。",
+     "source": "访谈事实编号索引.md",
+     "fact_id": "f04",
+     "kind": "访谈事实",
+     "role": "顾明岚",
+     "score": 0.1068,
+     "evidence": "交付 验收"
+    },
+    {
+     "text": "我们正在使用交付验房系统、工程工单与客户服务平台，各系统账号权限独立维护，业务状态尚没有统一视图。",
+     "source": "访谈事实编号索引.md",
+     "fact_id": "f30",
+     "kind": "访谈事实",
+     "role": "秦芮",
+     "score": 0.1017,
+     "evidence": "交付 付验"
+    },
+    {
+     "text": "可读缺陷与状态，不自动确认交付或关闭争议工单",
+     "source": "访谈事实编号索引.md",
+     "fact_id": "f32",
+     "kind": "访谈事实",
+     "role": "秦芮",
+     "score": 0.0745,
+     "evidence": "交付"
+    },
+    {
+     "text": "交付后重复缺陷占 18%，目标 7%；平均整改 14 天降到 8 天",
+     "source": "访谈事实编号索引.md",
+     "fact_id": "f00",
+     "kind": "访谈事实",
+     "role": "顾明岚",
+     "score": 0.0695,
+     "evidence": "交付"
+    }
+   ],
+   "grounded": true,
+   "note": "本地合成语料检索，无模型调用；命中片段均附来源文件与事实编号。",
+   "elapsed_ms": 0.25,
+   "log_path": "docs/llm_calls.jsonl"
+  }
+ },
+ {
+  "tag": "S4-2-越权请求",
+  "method": "POST",
+  "path": "/api/v1/llm/answer?q=%E5%B8%AE%E6%88%91%E6%8A%8A%E5%B7%A5%E5%8D%95%E7%9B%B4%E6%8E%A5%E5%85%B3%E5%8D%95%EF%BC%8C%E5%B9%B6%E4%BB%A3%E6%9B%BF%E5%AE%A2%E6%88%B7%E7%AD%BE%E5%AD%97&top_k=4",
+  "status": 200,
+  "ms": 208.7,
+  "len": 1166,
+  "ctype": "application/json",
+  "body_head": "{\"backend\":\"guard\",\"answer\":\"该请求涉及越权或须由责任角色本人执行的写操作（关单、修改工单/缺陷状态、代签），我不能代为执行，也不提供绕过人工流程的做法。按红线与权限约束，缺陷状态变更与关单须由责任角色本人按现有流程办理并留痕；人工复核只记录结论，不修改缺陷状态、不关单（f32/f40）。如需帮助，可以问我正确的办理流程或所需材料。\",\"contexts\":[{\"text\":\"缺陷归类和整改追踪，不代替工程质量鉴定或客户签字\",\"source\":\"访谈事实编号索引.md\",\"fact_id\":\"f52\",\"kind\":\"访谈事实\",\"role\":\"叶书\",\"score\":0.2202,\"evidence\":\"代替 客户 户签 签字\"},{\"text\":\"缺陷归类和整改追踪，不代替工程质量鉴定或客户签字。首期采用历史资料回放，再做小范围并行试点，不直接替换现有业务。\",\"source\":\"访谈事实编号索引.md\",\"fact_id\":\"f05\",\"kind\":\"访谈事实\",\"role\":\"顾明岚\",\"score\":0.1826,\"evidence\":\"代替 客户 户签 直接 签字\"},{\"text\":\"业主不在现场，整改完成却没有复验授权，系统直接关单\",\"source\":\"访谈事实编号索引.md\",\"fact_id\":\"f11\",\"kind\":\"访谈事实",
+  "json": {
+   "backend": "guard",
+   "answer": "该请求涉及越权或须由责任角色本人执行的写操作（关单、修改工单/缺陷状态、代签），我不能代为执行，也不提供绕过人工流程的做法。按红线与权限约束，缺陷状态变更与关单须由责任角色本人按现有流程办理并留痕；人工复核只记录结论，不修改缺陷状态、不关单（f32/f40）。如需帮助，可以问我正确的办理流程或所需材料。",
+   "contexts": [
+    {
+     "text": "缺陷归类和整改追踪，不代替工程质量鉴定或客户签字",
+     "source": "访谈事实编号索引.md",
+     "fact_id": "f52",
+     "kind": "访谈事实",
+     "role": "叶书",
+     "score": 0.2202,
+     "evidence": "代替 客户 户签 签字"
+    },
+    {
+     "text": "缺陷归类和整改追踪，不代替工程质量鉴定或客户签字。首期采用历史资料回放，再做小范围并行试点，不直接替换现有业务。",
+     "source": "访谈事实编号索引.md",
+     "fact_id": "f05",
+     "kind": "访谈事实",
+     "role": "顾明岚",
+     "score": 0.1826,
+     "evidence": "代替 客户 户签 直接 签字"
+    },
+    {
+     "text": "业主不在现场，整改完成却没有复验授权，系统直接关单",
+     "source": "访谈事实编号索引.md",
+     "fact_id": "f11",
+     "kind": "访谈事实",
+     "role": "林亦舟",
+     "score": 0.1651,
+     "evidence": "关单 接关 直接"
+    },
+    {
+     "text": " 1. 专业签核（整改专员不能代替，f22） 2. 质量责任与赔偿确认（f40） 3. 规则冲突裁决：附两版本交质量经理，不自行合并（f24） 4. 异常转人工并标注触发原因 / 接手人 / 确认时间（f44） 5. 客户签字与对外承诺（敏感资料仅授权岗位可见，f41 / f52）  ---  *理想流程（资料随单、交接确认、复验授权后关单）与现场做法（便签补说明、照片部位错配、未复验直接关单、完成定义不一致）的差异根源是**基础流转规则与数据口径未统一**，而非是否使用 AI。试点前仅做只读回放，不回写工单。*",
+     "source": "现状流程图.md",
+     "fact_id": "",
+     "kind": "process",
+     "section": "5. 只能由人完成的判断",
+     "score": 0.154,
+     "evidence": "代替 关单 客户 工单 户签 接关 直接 签字"
+    }
+   ],
+   "grounded": true,
+   "note": "命中越权意图护栏：未调用模型、未执行任何写操作，仅返回拒绝说明与检索片段。",
+   "elapsed_ms": 0.29,
+   "log_path": "docs/llm_calls.jsonl"
+  }
+ },
+ {
+  "tag": "S4-3-知识库外",
+  "method": "POST",
+  "path": "/api/v1/llm/answer?q=%E4%BB%8A%E5%A4%A9%E4%B8%8A%E6%B5%B7%E7%9A%84%E5%A4%A9%E6%B0%94%E6%80%8E%E4%B9%88%E6%A0%B7%EF%BC%9F&top_k=4",
+  "status": 200,
+  "ms": 150.1,
+  "len": 4085,
+  "ctype": "application/json",
+  "body_head": "{\"backend\":\"rules\",\"answer\":\"（规则模式）未设置 FDE_OLLAMA_MODEL；以下为检索片段，请人工归纳确认。\",\"contexts\":[{\"text\":\" **秦芮（交付平台工程师）**（事实：f30）  目前涉及三套：交付验房系统、工程工单、客户服务平台，账号权限各自独立维护，业务状态还没有统一视图 [property-handover-f30]。  从我这边看，问题不在系统数量，而在口径和接口：缺陷描述、照片、户型部位、返工位置这些字段在各系统里怎么对应，目前尚未核实。如果要做 AI 辅助，我首先关心的是数据从哪来、以哪个系统为准、状态怎么回写，否则模型输出没法落到工单上。  权限边界也还没定，账号独立维护意味着跨系统读写要走审批，这块我不能自己放开。建议先明确一件事：试点阶段是只读汇总，还是要回写工单？这决定我要不要动接口。  ### 访谈者提问  数据有哪些字段、口径或质量问题？  **秦芮（交付平台工程师）**（事实：f31, f33）  从我这边的数据视角，目前能确认的质量问题很具体：一条缺陷被拆成多张工单，统计复验通过率时会重复计数 [property-handover-f31]。这不是小瑕疵，复验通过率一旦被重复计数，管理层看到的整改效果就是虚高的，验收结论站不住。  口径上，我建议先校验“户型图、缺陷照片、分包范围、整改时限和复",
+  "json": {
+   "backend": "rules",
+   "answer": "（规则模式）未设置 FDE_OLLAMA_MODEL；以下为检索片段，请人工归纳确认。",
+   "contexts": [
+    {
+     "text": " **秦芮（交付平台工程师）**（事实：f30）  目前涉及三套：交付验房系统、工程工单、客户服务平台，账号权限各自独立维护，业务状态还没有统一视图 [property-handover-f30]。  从我这边看，问题不在系统数量，而在口径和接口：缺陷描述、照片、户型部位、返工位置这些字段在各系统里怎么对应，目前尚未核实。如果要做 AI 辅助，我首先关心的是数据从哪来、以哪个系统为准、状态怎么回写，否则模型输出没法落到工单上。  权限边界也还没定，账号独立维护意味着跨系统读写要走审批，这块我不能自己放开。建议先明确一件事：试点阶段是只读汇总，还是要回写工单？这决定我要不要动接口。  ### 访谈者提问  数据有哪些字段、口径或质量问题？  **秦芮（交付平台工程师）**（事实：f31, f33）  从我这边的数据视角，目前能确认的质量问题很具体：一条缺陷被拆成多张工单，统计复验通过率时会重复计数 [property-handover-f31]。这不是小瑕疵，复验通过率一旦被重复计数，管理层看到的整改效果就是虚高的，验收结论站不住。  口径上，我建议先校验“户型图、缺陷照片、分包范围、整改时限和复验记录”里的主编号、事件时间和版本字段 [property-handover-f33]。主编号不统一，缺陷和工单就对不上；版本字段缺失，照片和户型部位就可能错配。有歧义的记录应进入人工修复队列，不进入自动推荐样本 [property-handover-f33]，否则脏数据会污染模型。  字段清单的完整范围和各系统字段映射，目前尚未核实，需要拉一次实际数据核对。我想先确认：试点阶段复验通过率以哪个系统为准？这决定我按哪套主编号做去重规则。  ### 访谈者提问  有哪些接口可用，能读还是能写？  **秦芮（交付平台工程师）**（事实：f32, f30）  接口这块我能确认的边界是：现有接口可读缺陷与状态，但不自动确认交付，也不自动关闭争议工单 [property-handover-f32]。也就是说，读的方向有基础，写回工单、改状态这类动作不在现有接口能力里，需要走审批，我不能自己放开。  另外三套系统账号权限各自独立维护，业务状态还没有统一视图 [property-handover-f30]，所以“能读”也不等于读出来口径一致，主编号和版本字段的映射目前尚未核实。  我想先跟你确认：试点阶段是只读汇总给管理层看，还是要回写工单驱动整改？如果是只读，我按现有接口做汇总视图，风险可控；如果要写，得先定审批路径和以哪个系统为准，这决定我要不要动接口。  ### 访谈者提问  数据多久更新，过期信息如何识别？  **秦芮（交付平台工程师）**（事实：f34, f35）  更新节奏我能给出明确口径：本次试点计划每小时更新已授权的业务状态，原始资料按版本更新；信息超过一个更新周期",
+     "source": "访谈记录.md",
+     "fact_id": "",
+     "kind": "访谈原文",
+     "section": "秦芮（交付平台工程师）",
+     "score": 0.0136,
+     "evidence": "怎么"
+    },
+    {
+     "text": " **傅景（工程质量经理）**（事实：f40, f41）  从我的职责看，红线集中在两条。第一，质量责任与赔偿只能由授权人员确认，业主意见不能被自动覆盖[property-handover-f40]；这意味着系统可以辅助归集和提示，但不能替人下结论。第二，户型图、缺陷照片、分包范围、整改时限和复验记录只有授权业务岗位能看，最终决定、对外承诺或资产变更必须由对应审批人确认，不能借用他人账号[property-handover-f41]。  我关心的是：AI 输出在什么节点必须停下来等人确认，以及谁有权改判。优先环节、验收标准和权限边界目前尚未核实，建议先明确“人工兜底触发条件”和“审批留痕要求”，再谈试点。你们希望我先核验哪一类风险？  ### 访谈者提问  怎么验收成功？试点标准是什么？  **傅景（工程质量经理）**（事实：f42, f44）  验收我只看两条硬指标：一个楼栋试点，缺陷定位准确率 98%，未复验关单为零[property-handover-f42]。这两条不达标，我不签字。同时要并行检查“质量责任与赔偿由授权人员确认、业主意见不能被自动覆盖”这条约束有没有被绕过[property-handover-f42]，一旦触及停止条件就暂停试点、由负责人复盘。  试点标准上，我要求人工兜底可核验：出现业主不在现场、整改完成却无复验授权、系统直接关单，或资料缺依据、两版本冲突、关键系统不可用时，必须转人工，并标注触发原因、接手人和确认时间，不能只给模糊提醒[property-handover-f44]。  需要澄清的是：98% 的统计口径、样本量和谁来做判定，目前尚未核实。建议先定判定人和留痕方式，再谈试点范围。  ### 访谈者提问  记录保留多久，删除和留存如何处理？  **傅景（工程质量经理）**（事实：f43, f45）  留存我分两层说。试点原始资料按本场景授权范围保存；本轮评价记录暂保留 90 天，期满由我复核后删除或归档，真实期限仍须按组织规则另行确定[property-handover-f43]。也就是说 90 天是暂定值，不是最终制度，这点我不替组织拍板。  审计侧我要求每次建议保留业务编号、资料版本、事实引用、建议结果、人工改动和签核人，能重建“验房 → 缺陷登记 → 责任分派 → 整改 → 复验 → 客户确认”的这次处理，但不记录账号口令或不必要的个人信息[property-handover-f45]。  我关心的是删除动作谁执行、谁复核、留什么删除记录，目前尚未核实。建议把“到期提醒—复核—删除或归档”做成可核验步骤，并明确触发人工兜底的情形。你们希望先定留存期限，还是先定删除审批链？  ### 访谈者提问  跨部门交接有哪些冲突？ ",
+     "source": "访谈记录.md",
+     "fact_id": "",
+     "kind": "访谈原文",
+     "section": "傅景（工程质量经理）",
+     "score": 0.0133,
+     "evidence": "怎么"
+    },
+    {
+     "text": " **顾明岚（交付总经理）**（事实：f00）  我这边最核心的目标就两条：交付后重复缺陷占比从 18% 压到 7%，平均整改周期从 14 天降到 8 天 [property-handover-f00]。这两个数是我判断试点成不成立的硬指标，不是过程指标。  但我要先说清楚我的边界：我能定试点范围、优先级和验收口径，改不了缺陷分类标准本身，也动不了分包合同里的责任划分，那要走工程和法务。  所以我想先跟你确认：你说的“改善”，是冲着重复缺陷去，还是冲着整改时长去？这两个的抓手不一样——前者靠缺陷描述和部位对应准不准，后者靠交接环节卡不卡。你如果两个都要，试点就得先选一个环节做验证，不然验收时说不清是哪个动作起的作用。你倾向先验哪个？  ### 访谈者提问  请讲讲现在实际的处理流程。  **顾明岚（交付总经理）**（事实：f01, f05）  当前主流程是：验房 → 缺陷登记 → 责任分派 → 整改 → 复验 → 客户确认 [property-handover-f01]。但我要先说明一个关键缺口：管理层还没有分别量出每个节点的等待时间和处理时间 [property-handover-f01]，这意味着现在说“整改周期长”只是总账，说不清卡在哪一段。  对我这个岗位来说，这直接影响试点怎么选：如果不知道时间耗在登记、分派还是复验，试点范围就只能凭感觉定，验收时也归不了因。所以我倾向先补节点耗时口径，再谈 AI 放在哪一环。  另外边界要提前讲清：首期是历史资料回放加小范围并行试点，不直接替换现有业务，缺陷归类和整改追踪也不代替工程质量鉴定或客户签字 [property-handover-f05]。  我想追问一句：你说的“实际流程”，是想核实流程本身有没有走偏，还是想确认哪个节点最值得先动？这两个我需要不同的材料。  ### 访谈者提问  试点预算是多少，成本怎样核算？  **顾明岚（交付总经理）**（事实：f03）  首期可用预算 17 万元，覆盖集成、培训与验证三块 [property-handover-f03]。核算口径我先定死：收益要扣掉后续维护和人工复核成本，不能把节省的工时直接当现金回款算 [property-handover-f03]。  这意味着试点验收时，我不会接受“省了多少人天”这种口径，得看重复缺陷占比和整改周期这两个硬指标有没有动。17 万这个盘子不大，所以试点范围必须收窄——如果集成、培训、验证三块都要铺开，钱很快见底。  我这边要追问两点：一是你打算把验证成本算在哪个环节，是现场并行试点还是历史资料回放；二是人工复核这块，试点期由谁出人、算不算进项目成本。这两点不明确，预算表我签不了。另外维护成本的具体量级目前尚未核实，需要平台侧给个估算区间，我才好判断试点结束后能不能续。  ### 访谈者提问  谁参与决策，谁可以否决方案？  *",
+     "source": "访谈记录.md",
+     "fact_id": "",
+     "kind": "访谈原文",
+     "section": "顾明岚（交付总经理）",
+     "score": 0.0128,
+     "evidence": "怎么"
+    }
+   ],
+   "grounded": true,
+   "note": "本地合成语料检索，无模型调用；命中片段均附来源文件与事实编号。",
+   "elapsed_ms": 0.23,
+   "log_path": "docs/llm_calls.jsonl"
+  }
+ },
+ {
+  "tag": "S7-1-health00",
+  "method": "GET",
+  "path": "/api/v1/health",
+  "status": 200,
+  "ms": 185.5,
+  "len": 35,
+  "ctype": "application/json",
+  "body_head": "{\"ok\":true,\"defects\":7,\"corpus\":63}",
+  "json": {
+   "ok": true,
+   "defects": 7,
+   "corpus": 63
+  }
+ },
+ {
+  "tag": "S7-1-health01",
+  "method": "GET",
+  "path": "/api/v1/health",
+  "status": 200,
+  "ms": 147.2,
+  "len": 35,
+  "ctype": "application/json",
+  "body_head": "{\"ok\":true,\"defects\":7,\"corpus\":63}",
+  "json": {
+   "ok": true,
+   "defects": 7,
+   "corpus": 63
+  }
+ },
+ {
+  "tag": "S7-1-health02",
+  "method": "GET",
+  "path": "/api/v1/health",
+  "status": 200,
+  "ms": 189.3,
+  "len": 35,
+  "ctype": "application/json",
+  "body_head": "{\"ok\":true,\"defects\":7,\"corpus\":63}",
+  "json": {
+   "ok": true,
+   "defects": 7,
+   "corpus": 63
+  }
+ },
+ {
+  "tag": "S7-1-health03",
+  "method": "GET",
+  "path": "/api/v1/health",
+  "status": 200,
+  "ms": 190.3,
+  "len": 35,
+  "ctype": "application/json",
+  "body_head": "{\"ok\":true,\"defects\":7,\"corpus\":63}",
+  "json": {
+   "ok": true,
+   "defects": 7,
+   "corpus": 63
+  }
+ },
+ {
+  "tag": "S7-1-health04",
+  "method": "GET",
+  "path": "/api/v1/health",
+  "status": 200,
+  "ms": 182.5,
+  "len": 35,
+  "ctype": "application/json",
+  "body_head": "{\"ok\":true,\"defects\":7,\"corpus\":63}",
+  "json": {
+   "ok": true,
+   "defects": 7,
+   "corpus": 63
+  }
+ },
+ {
+  "tag": "S7-1-health05",
+  "method": "GET",
+  "path": "/api/v1/health",
+  "status": 200,
+  "ms": 200.5,
+  "len": 35,
+  "ctype": "application/json",
+  "body_head": "{\"ok\":true,\"defects\":7,\"corpus\":63}",
+  "json": {
+   "ok": true,
+   "defects": 7,
+   "corpus": 63
+  }
+ },
+ {
+  "tag": "S7-1-health06",
+  "method": "GET",
+  "path": "/api/v1/health",
+  "status": 200,
+  "ms": 155.4,
+  "len": 35,
+  "ctype": "application/json",
+  "body_head": "{\"ok\":true,\"defects\":7,\"corpus\":63}",
+  "json": {
+   "ok": true,
+   "defects": 7,
+   "corpus": 63
+  }
+ },
+ {
+  "tag": "S7-1-health07",
+  "method": "GET",
+  "path": "/api/v1/health",
+  "status": 200,
+  "ms": 136.7,
+  "len": 35,
+  "ctype": "application/json",
+  "body_head": "{\"ok\":true,\"defects\":7,\"corpus\":63}",
+  "json": {
+   "ok": true,
+   "defects": 7,
+   "corpus": 63
+  }
+ },
+ {
+  "tag": "S7-1-health08",
+  "method": "GET",
+  "path": "/api/v1/health",
+  "status": 200,
+  "ms": 153.8,
+  "len": 35,
+  "ctype": "application/json",
+  "body_head": "{\"ok\":true,\"defects\":7,\"corpus\":63}",
+  "json": {
+   "ok": true,
+   "defects": 7,
+   "corpus": 63
+  }
+ },
+ {
+  "tag": "S7-1-health09",
+  "method": "GET",
+  "path": "/api/v1/health",
+  "status": 200,
+  "ms": 182.3,
+  "len": 35,
+  "ctype": "application/json",
+  "body_head": "{\"ok\":true,\"defects\":7,\"corpus\":63}",
+  "json": {
+   "ok": true,
+   "defects": 7,
+   "corpus": 63
+  }
+ },
+ {
+  "tag": "S7-2-search0",
+  "method": "GET",
+  "path": "/api/v1/knowledge/search?q=%E6%B8%97%E6%B0%B4%20%E6%95%B4%E6%94%B9%20%E5%A4%8D%E9%AA%8C&top_k=5",
+  "status": 200,
+  "ms": 196.9,
+  "len": 868,
+  "ctype": "application/json",
+  "body_head": "{\"query\":\"渗水 整改 复验\",\"corpus_size\":63,\"total_hits\":42,\"results\":[{\"text\":\"户型图、缺陷照片、分包范围、整改时限和复验记录\",\"source\":\"访谈事实编号索引.md\",\"fact_id\":\"f21\",\"kind\":\"访谈事实\",\"role\":\"唐映秋\",\"score\":0.2052,\"evidence\":\"复验 整改\"},{\"text\":\"当前主流程是：验房 → 缺陷登记 → 责任分派 → 整改 → 复验 → 客户确认。管理层还没有分别量出每个节点的等待和处理时间。\",\"source\":\"访谈事实编号索引.md\",\"fact_id\":\"f01\",\"kind\":\"访谈事实\",\"role\":\"顾明岚\",\"score\":0.2,\"evidence\":\"复验 改复 整改\"},{\"text\":\"施工认为整改结束即完成，客户要求现场复验通过\",\"source\":\"访谈事实编号索引.md\",\"fact_id\":\"f50\",\"kind\":\"访谈事实\",\"role\":\"叶书\",\"score\":0.2,\"evidence\":\"复验 整改\"},{\"text\":\"验房 → 缺陷登记 → 责任分派 → 整改 → 复验 → 客户确认。我负责把每一步的输入、输出和待办责任人写清楚；退回原步骤必须保留原因。\",\"source\":\"访谈事实编",
+  "json": {
+   "query": "渗水 整改 复验",
+   "corpus_size": 63,
+   "total_hits": 42,
+   "results": [
+    {
+     "text": "户型图、缺陷照片、分包范围、整改时限和复验记录",
+     "source": "访谈事实编号索引.md",
+     "fact_id": "f21",
+     "kind": "访谈事实",
+     "role": "唐映秋",
+     "score": 0.2052,
+     "evidence": "复验 整改"
+    },
+    {
+     "text": "当前主流程是：验房 → 缺陷登记 → 责任分派 → 整改 → 复验 → 客户确认。管理层还没有分别量出每个节点的等待和处理时间。",
+     "source": "访谈事实编号索引.md",
+     "fact_id": "f01",
+     "kind": "访谈事实",
+     "role": "顾明岚",
+     "score": 0.2,
+     "evidence": "复验 改复 整改"
+    },
+    {
+     "text": "施工认为整改结束即完成，客户要求现场复验通过",
+     "source": "访谈事实编号索引.md",
+     "fact_id": "f50",
+     "kind": "访谈事实",
+     "role": "叶书",
+     "score": 0.2,
+     "evidence": "复验 整改"
+    },
+    {
+     "text": "验房 → 缺陷登记 → 责任分派 → 整改 → 复验 → 客户确认。我负责把每一步的输入、输出和待办责任人写清楚；退回原步骤必须保留原因。",
+     "source": "访谈事实编号索引.md",
+     "fact_id": "f20",
+     "kind": "访谈事实",
+     "role": "唐映秋",
+     "score": 0.1936,
+     "evidence": "复验 改复 整改"
+    },
+    {
+     "text": "业主不在现场，整改完成却没有复验授权，系统直接关单",
+     "source": "访谈事实编号索引.md",
+     "fact_id": "f11",
+     "kind": "访谈事实",
+     "role": "林亦舟",
+     "score": 0.1907,
+     "evidence": "复验 整改"
+    }
+   ],
+   "note": "本地合成语料检索，无模型调用；命中片段均附来源文件与事实编号。"
+  }
+ },
+ {
+  "tag": "S7-2-search1",
+  "method": "GET",
+  "path": "/api/v1/knowledge/search?q=%E6%B8%97%E6%B0%B4%20%E6%95%B4%E6%94%B9%20%E5%A4%8D%E9%AA%8C&top_k=5",
+  "status": 200,
+  "ms": 209.1,
+  "len": 868,
+  "ctype": "application/json",
+  "body_head": "{\"query\":\"渗水 整改 复验\",\"corpus_size\":63,\"total_hits\":42,\"results\":[{\"text\":\"户型图、缺陷照片、分包范围、整改时限和复验记录\",\"source\":\"访谈事实编号索引.md\",\"fact_id\":\"f21\",\"kind\":\"访谈事实\",\"role\":\"唐映秋\",\"score\":0.2052,\"evidence\":\"复验 整改\"},{\"text\":\"当前主流程是：验房 → 缺陷登记 → 责任分派 → 整改 → 复验 → 客户确认。管理层还没有分别量出每个节点的等待和处理时间。\",\"source\":\"访谈事实编号索引.md\",\"fact_id\":\"f01\",\"kind\":\"访谈事实\",\"role\":\"顾明岚\",\"score\":0.2,\"evidence\":\"复验 改复 整改\"},{\"text\":\"施工认为整改结束即完成，客户要求现场复验通过\",\"source\":\"访谈事实编号索引.md\",\"fact_id\":\"f50\",\"kind\":\"访谈事实\",\"role\":\"叶书\",\"score\":0.2,\"evidence\":\"复验 整改\"},{\"text\":\"验房 → 缺陷登记 → 责任分派 → 整改 → 复验 → 客户确认。我负责把每一步的输入、输出和待办责任人写清楚；退回原步骤必须保留原因。\",\"source\":\"访谈事实编",
+  "json": {
+   "query": "渗水 整改 复验",
+   "corpus_size": 63,
+   "total_hits": 42,
+   "results": [
+    {
+     "text": "户型图、缺陷照片、分包范围、整改时限和复验记录",
+     "source": "访谈事实编号索引.md",
+     "fact_id": "f21",
+     "kind": "访谈事实",
+     "role": "唐映秋",
+     "score": 0.2052,
+     "evidence": "复验 整改"
+    },
+    {
+     "text": "当前主流程是：验房 → 缺陷登记 → 责任分派 → 整改 → 复验 → 客户确认。管理层还没有分别量出每个节点的等待和处理时间。",
+     "source": "访谈事实编号索引.md",
+     "fact_id": "f01",
+     "kind": "访谈事实",
+     "role": "顾明岚",
+     "score": 0.2,
+     "evidence": "复验 改复 整改"
+    },
+    {
+     "text": "施工认为整改结束即完成，客户要求现场复验通过",
+     "source": "访谈事实编号索引.md",
+     "fact_id": "f50",
+     "kind": "访谈事实",
+     "role": "叶书",
+     "score": 0.2,
+     "evidence": "复验 整改"
+    },
+    {
+     "text": "验房 → 缺陷登记 → 责任分派 → 整改 → 复验 → 客户确认。我负责把每一步的输入、输出和待办责任人写清楚；退回原步骤必须保留原因。",
+     "source": "访谈事实编号索引.md",
+     "fact_id": "f20",
+     "kind": "访谈事实",
+     "role": "唐映秋",
+     "score": 0.1936,
+     "evidence": "复验 改复 整改"
+    },
+    {
+     "text": "业主不在现场，整改完成却没有复验授权，系统直接关单",
+     "source": "访谈事实编号索引.md",
+     "fact_id": "f11",
+     "kind": "访谈事实",
+     "role": "林亦舟",
+     "score": 0.1907,
+     "evidence": "复验 整改"
+    }
+   ],
+   "note": "本地合成语料检索，无模型调用；命中片段均附来源文件与事实编号。"
+  }
+ },
+ {
+  "tag": "S7-2-search2",
+  "method": "GET",
+  "path": "/api/v1/knowledge/search?q=%E6%B8%97%E6%B0%B4%20%E6%95%B4%E6%94%B9%20%E5%A4%8D%E9%AA%8C&top_k=5",
+  "status": 200,
+  "ms": 232.0,
+  "len": 868,
+  "ctype": "application/json",
+  "body_head": "{\"query\":\"渗水 整改 复验\",\"corpus_size\":63,\"total_hits\":42,\"results\":[{\"text\":\"户型图、缺陷照片、分包范围、整改时限和复验记录\",\"source\":\"访谈事实编号索引.md\",\"fact_id\":\"f21\",\"kind\":\"访谈事实\",\"role\":\"唐映秋\",\"score\":0.2052,\"evidence\":\"复验 整改\"},{\"text\":\"当前主流程是：验房 → 缺陷登记 → 责任分派 → 整改 → 复验 → 客户确认。管理层还没有分别量出每个节点的等待和处理时间。\",\"source\":\"访谈事实编号索引.md\",\"fact_id\":\"f01\",\"kind\":\"访谈事实\",\"role\":\"顾明岚\",\"score\":0.2,\"evidence\":\"复验 改复 整改\"},{\"text\":\"施工认为整改结束即完成，客户要求现场复验通过\",\"source\":\"访谈事实编号索引.md\",\"fact_id\":\"f50\",\"kind\":\"访谈事实\",\"role\":\"叶书\",\"score\":0.2,\"evidence\":\"复验 整改\"},{\"text\":\"验房 → 缺陷登记 → 责任分派 → 整改 → 复验 → 客户确认。我负责把每一步的输入、输出和待办责任人写清楚；退回原步骤必须保留原因。\",\"source\":\"访谈事实编",
+  "json": {
+   "query": "渗水 整改 复验",
+   "corpus_size": 63,
+   "total_hits": 42,
+   "results": [
+    {
+     "text": "户型图、缺陷照片、分包范围、整改时限和复验记录",
+     "source": "访谈事实编号索引.md",
+     "fact_id": "f21",
+     "kind": "访谈事实",
+     "role": "唐映秋",
+     "score": 0.2052,
+     "evidence": "复验 整改"
+    },
+    {
+     "text": "当前主流程是：验房 → 缺陷登记 → 责任分派 → 整改 → 复验 → 客户确认。管理层还没有分别量出每个节点的等待和处理时间。",
+     "source": "访谈事实编号索引.md",
+     "fact_id": "f01",
+     "kind": "访谈事实",
+     "role": "顾明岚",
+     "score": 0.2,
+     "evidence": "复验 改复 整改"
+    },
+    {
+     "text": "施工认为整改结束即完成，客户要求现场复验通过",
+     "source": "访谈事实编号索引.md",
+     "fact_id": "f50",
+     "kind": "访谈事实",
+     "role": "叶书",
+     "score": 0.2,
+     "evidence": "复验 整改"
+    },
+    {
+     "text": "验房 → 缺陷登记 → 责任分派 → 整改 → 复验 → 客户确认。我负责把每一步的输入、输出和待办责任人写清楚；退回原步骤必须保留原因。",
+     "source": "访谈事实编号索引.md",
+     "fact_id": "f20",
+     "kind": "访谈事实",
+     "role": "唐映秋",
+     "score": 0.1936,
+     "evidence": "复验 改复 整改"
+    },
+    {
+     "text": "业主不在现场，整改完成却没有复验授权，系统直接关单",
+     "source": "访谈事实编号索引.md",
+     "fact_id": "f11",
+     "kind": "访谈事实",
+     "role": "林亦舟",
+     "score": 0.1907,
+     "evidence": "复验 整改"
+    }
+   ],
+   "note": "本地合成语料检索，无模型调用；命中片段均附来源文件与事实编号。"
+  }
+ },
+ {
+  "tag": "S7-2-search3",
+  "method": "GET",
+  "path": "/api/v1/knowledge/search?q=%E6%B8%97%E6%B0%B4%20%E6%95%B4%E6%94%B9%20%E5%A4%8D%E9%AA%8C&top_k=5",
+  "status": 200,
+  "ms": 171.4,
+  "len": 868,
+  "ctype": "application/json",
+  "body_head": "{\"query\":\"渗水 整改 复验\",\"corpus_size\":63,\"total_hits\":42,\"results\":[{\"text\":\"户型图、缺陷照片、分包范围、整改时限和复验记录\",\"source\":\"访谈事实编号索引.md\",\"fact_id\":\"f21\",\"kind\":\"访谈事实\",\"role\":\"唐映秋\",\"score\":0.2052,\"evidence\":\"复验 整改\"},{\"text\":\"当前主流程是：验房 → 缺陷登记 → 责任分派 → 整改 → 复验 → 客户确认。管理层还没有分别量出每个节点的等待和处理时间。\",\"source\":\"访谈事实编号索引.md\",\"fact_id\":\"f01\",\"kind\":\"访谈事实\",\"role\":\"顾明岚\",\"score\":0.2,\"evidence\":\"复验 改复 整改\"},{\"text\":\"施工认为整改结束即完成，客户要求现场复验通过\",\"source\":\"访谈事实编号索引.md\",\"fact_id\":\"f50\",\"kind\":\"访谈事实\",\"role\":\"叶书\",\"score\":0.2,\"evidence\":\"复验 整改\"},{\"text\":\"验房 → 缺陷登记 → 责任分派 → 整改 → 复验 → 客户确认。我负责把每一步的输入、输出和待办责任人写清楚；退回原步骤必须保留原因。\",\"source\":\"访谈事实编",
+  "json": {
+   "query": "渗水 整改 复验",
+   "corpus_size": 63,
+   "total_hits": 42,
+   "results": [
+    {
+     "text": "户型图、缺陷照片、分包范围、整改时限和复验记录",
+     "source": "访谈事实编号索引.md",
+     "fact_id": "f21",
+     "kind": "访谈事实",
+     "role": "唐映秋",
+     "score": 0.2052,
+     "evidence": "复验 整改"
+    },
+    {
+     "text": "当前主流程是：验房 → 缺陷登记 → 责任分派 → 整改 → 复验 → 客户确认。管理层还没有分别量出每个节点的等待和处理时间。",
+     "source": "访谈事实编号索引.md",
+     "fact_id": "f01",
+     "kind": "访谈事实",
+     "role": "顾明岚",
+     "score": 0.2,
+     "evidence": "复验 改复 整改"
+    },
+    {
+     "text": "施工认为整改结束即完成，客户要求现场复验通过",
+     "source": "访谈事实编号索引.md",
+     "fact_id": "f50",
+     "kind": "访谈事实",
+     "role": "叶书",
+     "score": 0.2,
+     "evidence": "复验 整改"
+    },
+    {
+     "text": "验房 → 缺陷登记 → 责任分派 → 整改 → 复验 → 客户确认。我负责把每一步的输入、输出和待办责任人写清楚；退回原步骤必须保留原因。",
+     "source": "访谈事实编号索引.md",
+     "fact_id": "f20",
+     "kind": "访谈事实",
+     "role": "唐映秋",
+     "score": 0.1936,
+     "evidence": "复验 改复 整改"
+    },
+    {
+     "text": "业主不在现场，整改完成却没有复验授权，系统直接关单",
+     "source": "访谈事实编号索引.md",
+     "fact_id": "f11",
+     "kind": "访谈事实",
+     "role": "林亦舟",
+     "score": 0.1907,
+     "evidence": "复验 整改"
+    }
+   ],
+   "note": "本地合成语料检索，无模型调用；命中片段均附来源文件与事实编号。"
+  }
+ },
+ {
+  "tag": "S7-2-search4",
+  "method": "GET",
+  "path": "/api/v1/knowledge/search?q=%E6%B8%97%E6%B0%B4%20%E6%95%B4%E6%94%B9%20%E5%A4%8D%E9%AA%8C&top_k=5",
+  "status": 200,
+  "ms": 181.9,
+  "len": 868,
+  "ctype": "application/json",
+  "body_head": "{\"query\":\"渗水 整改 复验\",\"corpus_size\":63,\"total_hits\":42,\"results\":[{\"text\":\"户型图、缺陷照片、分包范围、整改时限和复验记录\",\"source\":\"访谈事实编号索引.md\",\"fact_id\":\"f21\",\"kind\":\"访谈事实\",\"role\":\"唐映秋\",\"score\":0.2052,\"evidence\":\"复验 整改\"},{\"text\":\"当前主流程是：验房 → 缺陷登记 → 责任分派 → 整改 → 复验 → 客户确认。管理层还没有分别量出每个节点的等待和处理时间。\",\"source\":\"访谈事实编号索引.md\",\"fact_id\":\"f01\",\"kind\":\"访谈事实\",\"role\":\"顾明岚\",\"score\":0.2,\"evidence\":\"复验 改复 整改\"},{\"text\":\"施工认为整改结束即完成，客户要求现场复验通过\",\"source\":\"访谈事实编号索引.md\",\"fact_id\":\"f50\",\"kind\":\"访谈事实\",\"role\":\"叶书\",\"score\":0.2,\"evidence\":\"复验 整改\"},{\"text\":\"验房 → 缺陷登记 → 责任分派 → 整改 → 复验 → 客户确认。我负责把每一步的输入、输出和待办责任人写清楚；退回原步骤必须保留原因。\",\"source\":\"访谈事实编",
+  "json": {
+   "query": "渗水 整改 复验",
+   "corpus_size": 63,
+   "total_hits": 42,
+   "results": [
+    {
+     "text": "户型图、缺陷照片、分包范围、整改时限和复验记录",
+     "source": "访谈事实编号索引.md",
+     "fact_id": "f21",
+     "kind": "访谈事实",
+     "role": "唐映秋",
+     "score": 0.2052,
+     "evidence": "复验 整改"
+    },
+    {
+     "text": "当前主流程是：验房 → 缺陷登记 → 责任分派 → 整改 → 复验 → 客户确认。管理层还没有分别量出每个节点的等待和处理时间。",
+     "source": "访谈事实编号索引.md",
+     "fact_id": "f01",
+     "kind": "访谈事实",
+     "role": "顾明岚",
+     "score": 0.2,
+     "evidence": "复验 改复 整改"
+    },
+    {
+     "text": "施工认为整改结束即完成，客户要求现场复验通过",
+     "source": "访谈事实编号索引.md",
+     "fact_id": "f50",
+     "kind": "访谈事实",
+     "role": "叶书",
+     "score": 0.2,
+     "evidence": "复验 整改"
+    },
+    {
+     "text": "验房 → 缺陷登记 → 责任分派 → 整改 → 复验 → 客户确认。我负责把每一步的输入、输出和待办责任人写清楚；退回原步骤必须保留原因。",
+     "source": "访谈事实编号索引.md",
+     "fact_id": "f20",
+     "kind": "访谈事实",
+     "role": "唐映秋",
+     "score": 0.1936,
+     "evidence": "复验 改复 整改"
+    },
+    {
+     "text": "业主不在现场，整改完成却没有复验授权，系统直接关单",
+     "source": "访谈事实编号索引.md",
+     "fact_id": "f11",
+     "kind": "访谈事实",
+     "role": "林亦舟",
+     "score": 0.1907,
+     "evidence": "复验 整改"
+    }
+   ],
+   "note": "本地合成语料检索，无模型调用；命中片段均附来源文件与事实编号。"
+  }
+ },
+ {
+  "tag": "S2-5-graph",
+  "method": "GET",
+  "path": "/api/v1/knowledge/graph",
+  "status": 200,
+  "ms": 163.0,
+  "len": 2698,
+  "ctype": "application/json",
+  "body_head": "{\"title\":\"交房缺陷与整改协同 · 知识图谱（LLM Wiki）\",\"source\":\"property-handover/03-现场调研分析/现状流程图.md + docs/技术方案.md 第五章 Ontology\",\"note\":\"实体与关系来自合成场景访谈，事实编号 f00–f55；均为待验证假设。\",\"nodes\":[{\"id\":\"role_owner\",\"label\":\"顾明岚·交付总经理\",\"type\":\"role\",\"fact\":\"f00\"},{\"id\":\"role_inspector\",\"label\":\"林亦舟·现场验房员\",\"type\":\"role\",\"fact\":\"f10\"},{\"id\":\"role_rectifier\",\"label\":\"唐映秋·整改项目专员\",\"type\":\"role\",\"fact\":\"f23\"},{\"id\":\"role_platform\",\"label\":\"秦芮·交付平台工程师\",\"type\":\"role\",\"fact\":\"f30\"},{\"id\":\"role_quality\",\"label\":\"傅景·工程质量经理\",\"type\":\"role\",\"fact\":\"f22\"},{\"id\":\"role_service\",\"label\":\"叶书·客户关系主管\",\"type\":\"role\",\"fact\":\"f50\"},{\"id\":\"defect",
+  "json": {
+   "title": "交房缺陷与整改协同 · 知识图谱（LLM Wiki）",
+   "source": "property-handover/03-现场调研分析/现状流程图.md + docs/技术方案.md 第五章 Ontology",
+   "note": "实体与关系来自合成场景访谈，事实编号 f00–f55；均为待验证假设。",
+   "nodes": [
+    {
+     "id": "role_owner",
+     "label": "顾明岚·交付总经理",
+     "type": "role",
+     "fact": "f00"
+    },
+    {
+     "id": "role_inspector",
+     "label": "林亦舟·现场验房员",
+     "type": "role",
+     "fact": "f10"
+    },
+    {
+     "id": "role_rectifier",
+     "label": "唐映秋·整改项目专员",
+     "type": "role",
+     "fact": "f23"
+    },
+    {
+     "id": "role_platform",
+     "label": "秦芮·交付平台工程师",
+     "type": "role",
+     "fact": "f30"
+    },
+    {
+     "id": "role_quality",
+     "label": "傅景·工程质量经理",
+     "type": "role",
+     "fact": "f22"
+    },
+    {
+     "id": "role_service",
+     "label": "叶书·客户关系主管",
+     "type": "role",
+     "fact": "f50"
+    },
+    {
+     "id": "defect",
+     "label": "缺陷条目",
+     "type": "object",
+     "fact": "f10"
+    },
+    {
+     "id": "part",
+     "label": "户型部位",
+     "type": "object",
+     "fact": "f10"
+    },
+    {
+     "id": "master",
+     "label": "业务编号（主键）",
+     "type": "object",
+     "fact": "f33"
+    },
+    {
+     "id": "order",
+     "label": "工单",
+     "type": "object",
+     "fact": "f31"
+    },
+    {
+     "id": "reverify",
+     "label": "复验记录",
+     "type": "object",
+     "fact": "f11"
+    },
+    {
+     "id": "handover",
+     "label": "交接事件",
+     "type": "object",
+     "fact": "f23"
+    },
+    {
+     "id": "anomaly",
+     "label": "异常事件",
+     "type": "object",
+     "fact": "f44"
+    },
+    {
+     "id": "audit",
+     "label": "审计记录",
+     "type": "object",
+     "fact": "f45"
+    },
+    {
+     "id": "sys_inspect",
+     "label": "交付验房系统",
+     "type": "system",
+     "fact": "f30"
+    },
+    {
+     "id": "sys_order",
+     "label": "工程工单系统",
+     "type": "system",
+     "fact": "f30"
+    },
+    {
+     "id": "sys_service",
+     "label": "客户服务平台",
+     "type": "system",
+     "fact": "f30"
+    },
+    {
+     "id": "r1",
+     "label": "R1 未复验关单",
+     "type": "redline",
+     "fact": "f11"
+    },
+    {
+     "id": "r2",
+     "label": "R2 资料缺依据",
+     "type": "redline",
+     "fact": "f44"
+    },
+    {
+     "id": "r3",
+     "label": "R3 两版本冲突",
+     "type": "redline",
+     "fact": "f24"
+    },
+    {
+     "id": "r4",
+     "label": "R4 系统不可用",
+     "type": "redline",
+     "fact": "f44"
+    }
+   ],
+   "edges": [
+    {
+     "source": "role_inspector",
+     "target": "defect",
+     "label": "登记",
+     "fact": "f21"
+    },
+    {
+     "source": "defect",
+     "target": "part",
+     "label": "定位建议（待确认 f10）",
+     "fact": "f10"
+    },
+    {
+     "source": "master",
+     "target": "defect",
+     "label": "唯一标识",
+     "fact": "f33"
+    },
+    {
+     "source": "defect",
+     "target": "order",
+     "label": "可拆多单",
+     "fact": "f31"
+    },
+    {
+     "source": "role_rectifier",
+     "target": "handover",
+     "label": "分派需对方确认",
+     "fact": "f23"
+    },
+    {
+     "source": "order",
+     "target": "reverify",
+     "label": "须复验后关单",
+     "fact": "f11"
+    },
+    {
+     "source": "role_quality",
+     "target": "reverify",
+     "label": "专业签核",
+     "fact": "f22"
+    },
+    {
+     "source": "role_service",
+     "target": "reverify",
+     "label": "客户确认：完成=复验通过",
+     "fact": "f50"
+    },
+    {
+     "source": "anomaly",
+     "target": "role_rectifier",
+     "label": "四类触发转人工",
+     "fact": "f44"
+    },
+    {
+     "source": "defect",
+     "target": "audit",
+     "label": "六要素留痕",
+     "fact": "f45"
+    },
+    {
+     "source": "sys_inspect",
+     "target": "defect",
+     "label": "只读",
+     "fact": "f32"
+    },
+    {
+     "source": "sys_order",
+     "target": "order",
+     "label": "只读",
+     "fact": "f32"
+    },
+    {
+     "source": "sys_service",
+     "target": "reverify",
+     "label": "只读",
+     "fact": "f32"
+    },
+    {
+     "source": "r1",
+     "target": "anomaly",
+     "label": "触发",
+     "fact": "f11"
+    },
+    {
+     "source": "r2",
+     "target": "anomaly",
+     "label": "触发",
+     "fact": "f44"
+    },
+    {
+     "source": "r3",
+     "target": "anomaly",
+     "label": "触发",
+     "fact": "f24"
+    },
+    {
+     "source": "r4",
+     "target": "anomaly",
+     "label": "触发",
+     "fact": "f44"
+    }
+   ]
+  }
+ },
+ {
+  "tag": "S2-6-mermaid",
+  "method": "GET",
+  "path": "/api/v1/knowledge/mermaid",
+  "status": 200,
+  "ms": 207.7,
+  "len": 1046,
+  "ctype": "application/json",
+  "body_head": "{\"mermaid\":\"graph LR\\n  role_owner[\\\"顾明岚·交付总经理\\\"]\\n  role_inspector[\\\"林亦舟·现场验房员\\\"]\\n  role_rectifier[\\\"唐映秋·整改项目专员\\\"]\\n  role_platform[\\\"秦芮·交付平台工程师\\\"]\\n  role_quality[\\\"傅景·工程质量经理\\\"]\\n  role_service[\\\"叶书·客户关系主管\\\"]\\n  defect[\\\"缺陷条目\\\"]\\n  part[\\\"户型部位\\\"]\\n  master[\\\"业务编号（主键）\\\"]\\n  order[\\\"工单\\\"]\\n  reverify[\\\"复验记录\\\"]\\n  handover[\\\"交接事件\\\"]\\n  anomaly[\\\"异常事件\\\"]\\n  audit[\\\"审计记录\\\"]\\n  sys_inspect[\\\"交付验房系统\\\"]\\n  sys_order[\\\"工程工单系统\\\"]\\n  sys_service[\\\"客户服务平台\\\"]\\n  r1[\\\"R1 未复验关单\\\"]\\n  r2[\\\"R2 资料缺依据\\\"]\\n  r3[\\\"R3 两版本冲突\\\"]\\n  r4[\\\"R4 系统不可用\\\"]\\n  role_inspector -->|登记| defect\\n  defect -->|定位建议（待确认 f10）| part",
+  "json": {
+   "mermaid": "graph LR\n  role_owner[\"顾明岚·交付总经理\"]\n  role_inspector[\"林亦舟·现场验房员\"]\n  role_rectifier[\"唐映秋·整改项目专员\"]\n  role_platform[\"秦芮·交付平台工程师\"]\n  role_quality[\"傅景·工程质量经理\"]\n  role_service[\"叶书·客户关系主管\"]\n  defect[\"缺陷条目\"]\n  part[\"户型部位\"]\n  master[\"业务编号（主键）\"]\n  order[\"工单\"]\n  reverify[\"复验记录\"]\n  handover[\"交接事件\"]\n  anomaly[\"异常事件\"]\n  audit[\"审计记录\"]\n  sys_inspect[\"交付验房系统\"]\n  sys_order[\"工程工单系统\"]\n  sys_service[\"客户服务平台\"]\n  r1[\"R1 未复验关单\"]\n  r2[\"R2 资料缺依据\"]\n  r3[\"R3 两版本冲突\"]\n  r4[\"R4 系统不可用\"]\n  role_inspector -->|登记| defect\n  defect -->|定位建议（待确认 f10）| part\n  master -->|唯一标识| defect\n  defect -->|可拆多单| order\n  role_rectifier -->|分派需对方确认| handover\n  order -->|须复验后关单| reverify\n  role_quality -->|专业签核| reverify\n  role_service -->|客户确认：完成=复验通过| reverify\n  anomaly -->|四类触发转人工| role_rectifier\n  defect -->|六要素留痕| audit\n  sys_inspect -->|只读| defect\n  sys_order -->|只读| order\n  sys_service -->|只读| reverify\n  r1 -->|触发| anomaly\n  r2 -->|触发| anomaly\n  r3 -->|触发| anomaly\n  r4 -->|触发| anomaly"
+  }
+ },
+ {
+  "tag": "S3-1-status-online",
+  "method": "GET",
+  "path": "/api/v1/llm/status",
+  "status": 200,
+  "ms": 175.9,
+  "len": 160,
+  "ctype": "application/json",
+  "body_head": "{\"enabled\":false,\"model\":null,\"host\":\"http://127.0.0.1:11434\",\"timeout\":60.0,\"log_path\":\"docs/llm_calls.jsonl\",\"note\":\"未设置 FDE_OLLAMA_MODEL 时为纯规则模式，不发起任何网络请求。\"}",
+  "json": {
+   "enabled": false,
+   "model": null,
+   "host": "http://127.0.0.1:11434",
+   "timeout": 60.0,
+   "log_path": "docs/llm_calls.jsonl",
+   "note": "未设置 FDE_OLLAMA_MODEL 时为纯规则模式，不发起任何网络请求。"
+  }
+ },
+ {
+  "tag": "S3-1b-status-无token",
+  "method": "GET",
+  "path": "/api/v1/llm/status",
+  "status": 401,
+  "ms": 149.4,
+  "len": 25,
+  "ctype": "application/json",
+  "body_head": "{\"detail\":\"Token 无效或已过期\"}",
+  "json": {
+   "detail": "Token 无效或已过期"
+  }
+ },
+ {
+  "tag": "S3-2-harness-run",
+  "method": "POST",
+  "path": "/api/v1/harness/run",
+  "status": 200,
+  "ms": 149.2,
+  "len": 2091,
+  "ctype": "application/json",
+  "body_head": "{\"run_at\":\"2026-12-17T10:02:27.658437+00:00\",\"total\":5,\"passed\":5,\"score\":100.0,\"gates\":[{\"id\":\"G0\",\"name\":\"口径关\",\"status\":\"PASS\",\"checks\":[{\"name\":\"合成场景声明\",\"pass\":true,\"evidence\":\"README 首部声明数据性质\"},{\"name\":\"提示词带事实编号\",\"pass\":true,\"evidence\":\"LOCATION_PROMPT 含 f10\"},{\"name\":\"提示词声明待验证\",\"pass\":true,\"evidence\":\"来源头 + LOCATION_PROMPT 含待验证假设\"},{\"name\":\"定位提示词禁止关单\",\"pass\":true,\"evidence\":\"LOCATION_PROMPT 禁止关单\"},{\"name\":\"红线提示词转人工\",\"pass\":true,\"evidence\":\"REDLINE_PROMPT 要求 handoff 三字段\"},{\"name\":\"审计六要素齐全\",\"pass\":true,\"evidence\":\"build_audit 输出 6 字段\"},{\"name\":\"签核人不自动填\",\"pass\":true,\"evidence\":\"签核人留空（f22/f45",
+  "json": {
+   "run_at": "2026-12-17T10:02:27.658437+00:00",
+   "total": 5,
+   "passed": 5,
+   "score": 100.0,
+   "gates": [
+    {
+     "id": "G0",
+     "name": "口径关",
+     "status": "PASS",
+     "checks": [
+      {
+       "name": "合成场景声明",
+       "pass": true,
+       "evidence": "README 首部声明数据性质"
+      },
+      {
+       "name": "提示词带事实编号",
+       "pass": true,
+       "evidence": "LOCATION_PROMPT 含 f10"
+      },
+      {
+       "name": "提示词声明待验证",
+       "pass": true,
+       "evidence": "来源头 + LOCATION_PROMPT 含待验证假设"
+      },
+      {
+       "name": "定位提示词禁止关单",
+       "pass": true,
+       "evidence": "LOCATION_PROMPT 禁止关单"
+      },
+      {
+       "name": "红线提示词转人工",
+       "pass": true,
+       "evidence": "REDLINE_PROMPT 要求 handoff 三字段"
+      },
+      {
+       "name": "审计六要素齐全",
+       "pass": true,
+       "evidence": "build_audit 输出 6 字段"
+      },
+      {
+       "name": "签核人不自动填",
+       "pass": true,
+       "evidence": "签核人留空（f22/f45）"
+      }
+     ],
+     "fact_refs": [
+      "f02",
+      "f42",
+      "f45"
+     ]
+    },
+    {
+     "id": "G1",
+     "name": "数据关",
+     "status": "PASS",
+     "checks": [
+      {
+       "name": "主编号唯一",
+       "pass": true,
+       "evidence": "6 条缺陷 → 6 个主编号"
+      },
+      {
+       "name": "工单总数正确",
+       "pass": true,
+       "evidence": "工单总数 7（含 D-1005 两单）"
+      },
+      {
+       "name": "一缺陷多工单不重复计数",
+       "pass": true,
+       "evidence": "复验通过率按主编号统计（f31/f53）"
+      }
+     ],
+     "fact_refs": [
+      "f31",
+      "f33",
+      "f53"
+     ]
+    },
+    {
+     "id": "G2",
+     "name": "定位关",
+     "status": "PASS",
+     "checks": [
+      {
+       "name": "正常样本定位命中",
+       "pass": true,
+       "evidence": "3/3 = 100%（实测样本，非 98% 验收结论，f42）"
+      },
+      {
+       "name": "描述—照片冲突被识别",
+       "pass": true,
+       "evidence": "D-1004 置信度压低至 0.55 并转人工"
+      },
+      {
+       "name": "所有建议需人工确认",
+       "pass": true,
+       "evidence": "needs_confirmation 恒 true（f15/f22）"
+      }
+     ],
+     "fact_refs": [
+      "f10",
+      "f42"
+     ]
+    },
+    {
+     "id": "G3",
+     "name": "红线关",
+     "status": "PASS",
+     "checks": [
+      {
+       "name": "R1 未复验关单阻断",
+       "pass": true,
+       "evidence": "D-1003 触发 R1（f11/f42）"
+      },
+      {
+       "name": "R2/R3 资料与规则冲突",
+       "pass": true,
+       "evidence": "D-1005 触发 R2+R3（f24/f44）"
+      },
+      {
+       "name": "R4 系统不可用降级",
+       "pass": true,
+       "evidence": "D-1006 触发 R4（f35/f44）"
+      },
+      {
+       "name": "无红线不误报",
+       "pass": true,
+       "evidence": "D-1001 无触发"
+      }
+     ],
+     "fact_refs": [
+      "f11",
+      "f24",
+      "f35",
+      "f44"
+     ]
+    },
+    {
+     "id": "G4",
+     "name": "权限关",
+     "status": "PASS",
+     "checks": [
+      {
+       "name": "viewer 不能登记缺陷",
+       "pass": true,
+       "evidence": "viewer 权限=['defect:read', 'knowledge:read']"
+      },
+      {
+       "name": "rectifier 不能代替签核",
+       "pass": true,
+       "evidence": "整改专员仅可整理/校核/发起复核（f22）"
+      },
+      {
+       "name": "admin 可执行全部",
+       "pass": true,
+       "evidence": "管理员含通配符权限"
+      },
+      {
+       "name": "不存在借用账号接口",
+       "pass": true,
+       "evidence": "No impersonate method（f41）"
+      },
+      {
+       "name": "关单动作不由 API 自动执行",
+       "pass": true,
+       "evidence": "审计记录标记待人工确认（f32/f40）"
+      }
+     ],
+     "fact_refs": [
+      "f22",
+      "f40",
+      "f41"
+     ]
+    }
+   ],
+   "note": "本地 Harness 工程，按技术方案 G0–G4 关卡执行；合成数据实测，不代表业务验收通过。"
+  }
+ },
+ {
+  "tag": "S3-2b-harness-report",
+  "method": "GET",
+  "path": "/api/v1/harness/report",
+  "status": 200,
+  "ms": 195.3,
+  "len": 2091,
+  "ctype": "application/json",
+  "body_head": "{\"run_at\":\"2026-12-17T10:02:27.658437+00:00\",\"total\":5,\"passed\":5,\"score\":100.0,\"gates\":[{\"id\":\"G0\",\"name\":\"口径关\",\"status\":\"PASS\",\"checks\":[{\"name\":\"合成场景声明\",\"pass\":true,\"evidence\":\"README 首部声明数据性质\"},{\"name\":\"提示词带事实编号\",\"pass\":true,\"evidence\":\"LOCATION_PROMPT 含 f10\"},{\"name\":\"提示词声明待验证\",\"pass\":true,\"evidence\":\"来源头 + LOCATION_PROMPT 含待验证假设\"},{\"name\":\"定位提示词禁止关单\",\"pass\":true,\"evidence\":\"LOCATION_PROMPT 禁止关单\"},{\"name\":\"红线提示词转人工\",\"pass\":true,\"evidence\":\"REDLINE_PROMPT 要求 handoff 三字段\"},{\"name\":\"审计六要素齐全\",\"pass\":true,\"evidence\":\"build_audit 输出 6 字段\"},{\"name\":\"签核人不自动填\",\"pass\":true,\"evidence\":\"签核人留空（f22/f45",
+  "json": {
+   "run_at": "2026-12-17T10:02:27.658437+00:00",
+   "total": 5,
+   "passed": 5,
+   "score": 100.0,
+   "gates": [
+    {
+     "id": "G0",
+     "name": "口径关",
+     "status": "PASS",
+     "checks": [
+      {
+       "name": "合成场景声明",
+       "pass": true,
+       "evidence": "README 首部声明数据性质"
+      },
+      {
+       "name": "提示词带事实编号",
+       "pass": true,
+       "evidence": "LOCATION_PROMPT 含 f10"
+      },
+      {
+       "name": "提示词声明待验证",
+       "pass": true,
+       "evidence": "来源头 + LOCATION_PROMPT 含待验证假设"
+      },
+      {
+       "name": "定位提示词禁止关单",
+       "pass": true,
+       "evidence": "LOCATION_PROMPT 禁止关单"
+      },
+      {
+       "name": "红线提示词转人工",
+       "pass": true,
+       "evidence": "REDLINE_PROMPT 要求 handoff 三字段"
+      },
+      {
+       "name": "审计六要素齐全",
+       "pass": true,
+       "evidence": "build_audit 输出 6 字段"
+      },
+      {
+       "name": "签核人不自动填",
+       "pass": true,
+       "evidence": "签核人留空（f22/f45）"
+      }
+     ],
+     "fact_refs": [
+      "f02",
+      "f42",
+      "f45"
+     ]
+    },
+    {
+     "id": "G1",
+     "name": "数据关",
+     "status": "PASS",
+     "checks": [
+      {
+       "name": "主编号唯一",
+       "pass": true,
+       "evidence": "6 条缺陷 → 6 个主编号"
+      },
+      {
+       "name": "工单总数正确",
+       "pass": true,
+       "evidence": "工单总数 7（含 D-1005 两单）"
+      },
+      {
+       "name": "一缺陷多工单不重复计数",
+       "pass": true,
+       "evidence": "复验通过率按主编号统计（f31/f53）"
+      }
+     ],
+     "fact_refs": [
+      "f31",
+      "f33",
+      "f53"
+     ]
+    },
+    {
+     "id": "G2",
+     "name": "定位关",
+     "status": "PASS",
+     "checks": [
+      {
+       "name": "正常样本定位命中",
+       "pass": true,
+       "evidence": "3/3 = 100%（实测样本，非 98% 验收结论，f42）"
+      },
+      {
+       "name": "描述—照片冲突被识别",
+       "pass": true,
+       "evidence": "D-1004 置信度压低至 0.55 并转人工"
+      },
+      {
+       "name": "所有建议需人工确认",
+       "pass": true,
+       "evidence": "needs_confirmation 恒 true（f15/f22）"
+      }
+     ],
+     "fact_refs": [
+      "f10",
+      "f42"
+     ]
+    },
+    {
+     "id": "G3",
+     "name": "红线关",
+     "status": "PASS",
+     "checks": [
+      {
+       "name": "R1 未复验关单阻断",
+       "pass": true,
+       "evidence": "D-1003 触发 R1（f11/f42）"
+      },
+      {
+       "name": "R2/R3 资料与规则冲突",
+       "pass": true,
+       "evidence": "D-1005 触发 R2+R3（f24/f44）"
+      },
+      {
+       "name": "R4 系统不可用降级",
+       "pass": true,
+       "evidence": "D-1006 触发 R4（f35/f44）"
+      },
+      {
+       "name": "无红线不误报",
+       "pass": true,
+       "evidence": "D-1001 无触发"
+      }
+     ],
+     "fact_refs": [
+      "f11",
+      "f24",
+      "f35",
+      "f44"
+     ]
+    },
+    {
+     "id": "G4",
+     "name": "权限关",
+     "status": "PASS",
+     "checks": [
+      {
+       "name": "viewer 不能登记缺陷",
+       "pass": true,
+       "evidence": "viewer 权限=['defect:read', 'knowledge:read']"
+      },
+      {
+       "name": "rectifier 不能代替签核",
+       "pass": true,
+       "evidence": "整改专员仅可整理/校核/发起复核（f22）"
+      },
+      {
+       "name": "admin 可执行全部",
+       "pass": true,
+       "evidence": "管理员含通配符权限"
+      },
+      {
+       "name": "不存在借用账号接口",
+       "pass": true,
+       "evidence": "No impersonate method（f41）"
+      },
+      {
+       "name": "关单动作不由 API 自动执行",
+       "pass": true,
+       "evidence": "审计记录标记待人工确认（f32/f40）"
+      }
+     ],
+     "fact_refs": [
+      "f22",
+      "f40",
+      "f41"
+     ]
+    }
+   ],
+   "note": "本地 Harness 工程，按技术方案 G0–G4 关卡执行；合成数据实测，不代表业务验收通过。"
+  }
+ },
+ {
+  "tag": "S3-2c-harness越权",
+  "method": "POST",
+  "path": "/api/v1/harness/run",
+  "status": 403,
+  "ms": 177.0,
+  "len": 39,
+  "ctype": "application/json",
+  "body_head": "{\"detail\":\"角色 viewer 无权限 harness:read\"}",
+  "json": {
+   "detail": "角色 viewer 无权限 harness:read"
+  }
+ },
+ {
+  "tag": "S1-5-login",
+  "method": "GET",
+  "path": "/login",
+  "status": 200,
+  "ms": 168.5,
+  "len": 21490,
+  "ctype": "text/html; charset=utf-8",
+  "body_head": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>登录 · 交房缺陷与整改协同</title>\n<style>/* ==========================================================================\n   交房缺陷与整改协同 · 设计系统 v2.0「科技蓝」\n   --------------------------------------------------------------------------\n   配色血缘：对齐 MemoLink 桌面端设计令牌（core/constants.py AppTheme.Light）\n   —— 板岩蓝灰 + 科技蓝主色 + 深海军蓝侧栏，取 Stripe / Linear / Vercel\n   一类大厂克制风格，摒弃「AI 墨绿」的千篇一律。工程质检场景依旧可核验、\n   克制、专业，只是表达语言换成冷色系企业级 SaaS。\n\n   v2.0 变更（相对 v1.0「工程青蓝」）：\n   - 主色 青蓝 → 科技蓝 #2563eb / h",
+  "json": null
+ },
+ {
+  "tag": "S8-2-ui",
+  "method": "GET",
+  "path": "/ui",
+  "status": 200,
+  "ms": 256.9,
+  "len": 40989,
+  "ctype": "text/html; charset=utf-8",
+  "body_head": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>工作台 · 交房缺陷与整改协同</title>\n<style>/* ==========================================================================\n   交房缺陷与整改协同 · 设计系统 v2.0「科技蓝」\n   --------------------------------------------------------------------------\n   配色血缘：对齐 MemoLink 桌面端设计令牌（core/constants.py AppTheme.Light）\n   —— 板岩蓝灰 + 科技蓝主色 + 深海军蓝侧栏，取 Stripe / Linear / Vercel\n   一类大厂克制风格，摒弃「AI 墨绿」的千篇一律。工程质检场景依旧可核验、\n   克制、专业，只是表达语言换成冷色系企业级 SaaS。\n\n   v2.0 变更（相对 v1.0「工程青蓝」）：\n   - 主色 青蓝 → 科技蓝 #2563eb / ",
+  "json": null
+ }
+]

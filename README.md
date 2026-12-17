@@ -53,7 +53,8 @@ opensource-course-portfolio/
 ├── 03-pr-issue-screenshots/       维度三：PR/Issue 截图
 ├── 04-project-reports-code/       维度四：综合项目报告与代码
 ├── 05-first-half-workload/        维度五：前半学期工作量
-└── 06-additional-deliverables/    增补交付物：互测重跑版 / 部署设计方案 / Ollama 部署 / v2 UI
+├── 06-additional-deliverables/    增补交付物：互测重跑版 / 部署设计方案 / Ollama 部署 / v2 UI
+└── 07-self-test-report/           自测报告：36 条用例（修复后复测通过 36 / 不通过 0）
 ```
 
 ---
@@ -65,3 +66,11 @@ opensource-course-portfolio/
 FDE 上线部署优化设计方案（设计阶段 v1.0）、Ollama 本地部署实践文档，以及 v2 界面截图。
 维度二已归档的 12-11 版互测报告原文件保留不动，两版并存。
 
+
+---
+
+## 自测报告（07）
+
+[07-self-test-report](07-self-test-report/README.md) 归档本人对自己项目 `fde-handover-collab` 的自测报告（2026-12-17，依据 1210 规范模板一，八个方面共 36 条用例，含作者签名与自审签字）：
+首轮测出 6 项一般/轻微缺陷 → 当日修复（`fde-handover-collab` 提交 `31b1dba`）并重新部署 → 对同一批用例复测 **通过 36 / 不通过 0**，缺陷清单按「已修复」留痕。
+`evidence/` 同时提供 69 条线上原始 HTTP 响应、10 条本地实测（含 qwen3.5:4b）、9 条模型调用日志与 17 张截屏。

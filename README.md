@@ -52,5 +52,16 @@ opensource-course-portfolio/
 ├── 02-testing-tool-report/        维度二：测试工具使用报告
 ├── 03-pr-issue-screenshots/       维度三：PR/Issue 截图
 ├── 04-project-reports-code/       维度四：综合项目报告与代码
-└── 05-first-half-workload/        维度五：前半学期工作量
+├── 05-first-half-workload/        维度五：前半学期工作量
+└── 06-additional-deliverables/    增补交付物：互测重跑版 / 部署设计方案 / Ollama 部署 / v2 UI
 ```
+
+---
+
+## 增补交付物（06）
+
+[06-additional-deliverables](06-additional-deliverables/README.md) 收录五维之外、与测试报告配套的近期产出：
+2026-12-17 的互测报告重跑复核版（23 条用例，通过 19 / 不通过 4，结论与审核结论均为通过）、
+FDE 上线部署优化设计方案（设计阶段 v1.0）、Ollama 本地部署实践文档，以及 v2 界面截图。
+维度二已归档的 12-11 版互测报告原文件保留不动，两版并存。
+

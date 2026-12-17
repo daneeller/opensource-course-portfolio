@@ -13,6 +13,7 @@
 | 跨平台验证报告 | Windows Release / Debug / free-threaded 三配置对照；锁冲突复现数据 | [`evidence/phase8_cross_platform_validation.md`](evidence/phase8_cross_platform_validation.md) |
 | GIL 验证（基线） | 未修复 3.14.5 / 分支基线上 `sleep(0.001)` 主线程卡顿实测 | [`evidence/gil_validation_baseline.json`](evidence/gil_validation_baseline.json) |
 | GIL 验证（修复后） | PR #161930 修复版的回归测试 PASS + 卡顿实测 | [`evidence/gil_validation_pr161930.json`](evidence/gil_validation_pr161930.json) |
+| 课程互测报告（李君豪 FDE 项目） | 按《测试要求与报告规范（1210）》对李君豪门诊分诊 FDE 项目做黑盒互测，27 条用例逐项留证；双方手写签名确认 | [`evidence/mutual_test_report_f25015220_lijunhao.docx`](evidence/mutual_test_report_f25015220_lijunhao.docx) |
 
 ## 使用的测试工具 / 方法
 

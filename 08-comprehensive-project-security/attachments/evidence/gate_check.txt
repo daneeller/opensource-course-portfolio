@@ -1,0 +1,2 @@
+site1_no_sharecode=403
+site2_no_sharecode=403

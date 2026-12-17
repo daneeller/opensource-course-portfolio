@@ -54,7 +54,8 @@ opensource-course-portfolio/
 ├── 04-project-reports-code/       维度四：综合项目报告与代码
 ├── 05-first-half-workload/        维度五：前半学期工作量
 ├── 06-additional-deliverables/    增补交付物：互测重跑版 / 部署设计方案 / Ollama 部署 / v2 UI
-└── 07-self-test-report/           自测报告：36 条用例（修复后复测通过 36 / 不通过 0）
+├── 07-self-test-report/           自测报告：36 条用例（修复后复测通过 36 / 不通过 0）
+└── 08-comprehensive-project-security/ 综合项目安全评估：SBOM / SCA / Scorecard（10 条发现）
 ```
 
 ---
@@ -74,3 +75,11 @@ FDE 上线部署优化设计方案（设计阶段 v1.0）、Ollama 本地部署�
 [07-self-test-report](07-self-test-report/README.md) 归档本人对自己项目 `fde-handover-collab` 的自测报告（2026-12-17，依据 1210 规范模板一，八个方面共 36 条用例，含作者签名与自审签字）：
 首轮测出 6 项一般/轻微缺陷 → 当日修复（`fde-handover-collab` 提交 `31b1dba`）并重新部署 → 对同一批用例复测 **通过 36 / 不通过 0**，缺陷清单按「已修复」留痕。
 `evidence/` 同时提供 69 条线上原始 HTTP 响应、10 条本地实测（含 qwen3.5:4b）、9 条模型调用日志与 17 张截屏。
+
+---
+
+## 综合项目安全评估（08）
+
+[08-comprehensive-project-security](08-comprehensive-project-security/README.md) 归档《开源软件安全治理》课后拓展任务：对两个综合项目站点（综合智能体系统选题库、AI 来赛选题库）的只读产物级安全评估（2026-12-17）——
+CycloneDX 1.5 SBOM（18 个组件，3 份清单）、SCA（OSV 查询 0 条已知漏洞；vendor SDK 与 npm 0.1.4 tarball 逐字节一致）、OpenSSF Scorecard（两站无公开源码仓库，官方无法评分；按可观测面人工预评 0/10，附有仓后复现命令与 6–8 分路线）。
+共 10 条发现（高 2 / 中 5 / 低-中 1 / 低 2），治理十句话对照：完全符合 2 条、部分符合 3 条、不符合 5 条；含 Markdown / HTML / DOCX / PDF 报告与 SBOM、响应头、门禁、OSV、npm 元数据原始证据。

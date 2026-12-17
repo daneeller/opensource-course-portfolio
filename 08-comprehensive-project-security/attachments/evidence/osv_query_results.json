@@ -1,0 +1,10 @@
+{
+ "@tencent-ai/workbuddy-analytics": {
+  "vulns": 0,
+  "raw": {}
+ },
+ "@tencent-ai/workbuddy-cloud-sdk": {
+  "vulns": 0,
+  "raw": {}
+ }
+}

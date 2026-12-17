@@ -1,0 +1,310 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:d3e3a0ba-795d-591a-a624-f178fac9934e",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-17T22:40:00+08:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "gen_sbom.py (manual collection)",
+          "version": "1.0",
+          "description": "基于部署产物抓取 + npm/jsDelivr 元数据核对的轻量 SBOM 生成脚本"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "target-a:multi-agent-cases",
+      "name": "综合智能体系统 · 选题库",
+      "version": "deployed-2026-12-17",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://multi-agent-cases.app.workbuddy.host/?sharecode=NJ35Z55SX2",
+          "comment": "需带 sharecode"
+        }
+      ]
+    },
+    "lifecycles": [
+      {
+        "phase": "post-build"
+      }
+    ],
+    "properties": [
+      {
+        "name": "assessment:method",
+        "value": "black-box artifact inventory (no source repo available)"
+      },
+      {
+        "name": "assessment:date",
+        "value": "2026-12-17"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "file",
+      "bom-ref": "index.html@0.0.0-firstparty",
+      "name": "index.html",
+      "version": "0.0.0-firstparty",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "14f2636512a1bc1c1cd512e45b435c96e5fa74f1a40279ba866df5571d5f58ac"
+        },
+        {
+          "alg": "SHA-384",
+          "content": "BJOFuKkSfJVLCyRi3iVYl59ZHyv9lZhozdy3KIlCyrGAnXspcI+dbbvUOd1C6I0C"
+        }
+      ],
+      "properties": [
+        {
+          "name": "evidence:file",
+          "value": "site1/index.html"
+        },
+        {
+          "name": "evidence:bytes",
+          "value": "5288"
+        },
+        {
+          "name": "cdx:component:origin",
+          "value": "first-party (no LICENSE file found)"
+        }
+      ],
+      "description": "选题库首页（第一方 HTML）",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION",
+            "url": "https://spdx.org/licenses/NOASSERTION.html"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "app.js@0.0.0-firstparty",
+      "name": "app.js",
+      "version": "0.0.0-firstparty",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "69a3c677ef38e1a369f06d1095f1697054165373f29ed112af01031a93716987"
+        },
+        {
+          "alg": "SHA-384",
+          "content": "nqXEZo8qcIl9vqmmUwAmQNQiV801Jqx4Tgvf13/ipktgwleqxG9PLOF1GOLwFjC6"
+        }
+      ],
+      "properties": [
+        {
+          "name": "evidence:file",
+          "value": "site1/app.js"
+        },
+        {
+          "name": "evidence:bytes",
+          "value": "23539"
+        },
+        {
+          "name": "cdx:component:origin",
+          "value": "first-party (no LICENSE file found)"
+        }
+      ],
+      "description": "选题库交互逻辑（第一方，纯原生 JS，无第三方运行时依赖）",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION",
+            "url": "https://spdx.org/licenses/NOASSERTION.html"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "data.js@0.0.0-firstparty",
+      "name": "data.js",
+      "version": "0.0.0-firstparty",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "02235682d905e041b206d85c1d43f90068e4dc9fecf8340d842c935dfd6e777f"
+        },
+        {
+          "alg": "SHA-384",
+          "content": "gBrmCf7fPFi9e5pqDDjBq8iyMVLUx9pogxLpcvjCnZdD6ScaMRdmFTIXcz8iKYj/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "evidence:file",
+          "value": "site1/data.js"
+        },
+        {
+          "name": "evidence:bytes",
+          "value": "56663"
+        },
+        {
+          "name": "cdx:component:origin",
+          "value": "first-party (no LICENSE file found)"
+        }
+      ],
+      "description": "20 个案例数据（第一方，合成演练素材）",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION",
+            "url": "https://spdx.org/licenses/NOASSERTION.html"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "data-extra.js@0.0.0-firstparty",
+      "name": "data-extra.js",
+      "version": "0.0.0-firstparty",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "218fc608a79321d5334bc12f80b7c7c3fa3d171c676120c05dfe44e69e84e0dc"
+        },
+        {
+          "alg": "SHA-384",
+          "content": "axqJyVj11SVzWa0+8zgDM6XnYnhlb6sdyI4q+vLZbpjzm/dO8xBGATsDLC8rADbh"
+        }
+      ],
+      "properties": [
+        {
+          "name": "evidence:file",
+          "value": "site1/data-extra.js"
+        },
+        {
+          "name": "evidence:bytes",
+          "value": "71847"
+        },
+        {
+          "name": "cdx:component:origin",
+          "value": "first-party (no LICENSE file found)"
+        }
+      ],
+      "description": "扩展案例数据（第一方）",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION",
+            "url": "https://spdx.org/licenses/NOASSERTION.html"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "styles.css@0.0.0-firstparty",
+      "name": "styles.css",
+      "version": "0.0.0-firstparty",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "db6392c86f363510e2767989d89af8ca9fc63567e3cf68f6baa484ea445f9613"
+        },
+        {
+          "alg": "SHA-384",
+          "content": "wt5aVKTlbWeLBMC//xeRxNxNf13kqsGjdUnwBi377AjoPMc69Eege2XMkLP53UwK"
+        }
+      ],
+      "properties": [
+        {
+          "name": "evidence:file",
+          "value": "site1/styles.css"
+        },
+        {
+          "name": "evidence:bytes",
+          "value": "19228"
+        },
+        {
+          "name": "cdx:component:origin",
+          "value": "first-party (no LICENSE file found)"
+        }
+      ],
+      "description": "样式（第一方，无外部字体/图片引用）",
+      "licenses": [
+        {
+          "license": {
+            "name": "NOASSERTION",
+            "url": "https://spdx.org/licenses/NOASSERTION.html"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "@tencent-ai/workbuddy-analytics@0.1.4",
+      "name": "@tencent-ai/workbuddy-analytics",
+      "version": "0.1.4",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9d46175c50d50ae6151edb3ee122cf9c61ef86782118106f960ce3bdf7002620"
+        },
+        {
+          "alg": "SHA-384",
+          "content": "4PgOWo7ScVCRNDxGXg6aDSJrQM0TmIiVu30OXpz5CqPO/ixLmPXqMzj74csFV8vi"
+        }
+      ],
+      "properties": [
+        {
+          "name": "evidence:file",
+          "value": "site1/analytics.global.js"
+        },
+        {
+          "name": "evidence:bytes",
+          "value": "199884"
+        },
+        {
+          "name": "cdx:npm:registry",
+          "value": "https://registry.npmjs.org"
+        },
+        {
+          "name": "assessment:version-pin",
+          "value": "UNPINNED (@latest, no integrity attribute)"
+        },
+        {
+          "name": "assessment:observed-version",
+          "value": "0.1.4 (jsDelivr resolved 2026-12-17)"
+        }
+      ],
+      "description": "统计分析脚本；页面以 CDN 形式引用 @latest（未锁版本、无 SRI），抓取时解析到 0.1.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40tencent-ai/workbuddy-analytics@0.1.4",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "target-a:multi-agent-cases",
+      "dependsOn": [
+        "index.html@0.0.0-firstparty",
+        "app.js@0.0.0-firstparty",
+        "data.js@0.0.0-firstparty",
+        "data-extra.js@0.0.0-firstparty",
+        "styles.css@0.0.0-firstparty",
+        "@tencent-ai/workbuddy-analytics@0.1.4"
+      ]
+    }
+  ]
+}

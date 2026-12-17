@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>综合项目安全评估报告</title>
+<style>
+@page { size: A4; margin: 18mm 16mm; }
+body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5pt; line-height: 1.7; color: #1e293b; }
+h1 { font-size: 20pt; color: #0f172a; border-bottom: 2px solid #2563eb; padding-bottom: 8px; margin: 0 0 14px; }
+h2 { font-size: 14pt; color: #1d4ed8; border-left: 4px solid #2563eb; padding-left: 8px; margin: 22px 0 10px; page-break-after: avoid; }
+h3 { font-size: 11.5pt; color: #0f172a; margin: 14px 0 6px; page-break-after: avoid; }
+blockquote { margin: 0 0 14px; padding: 8px 12px; background: #f1f5f9; border-left: 3px solid #94a3b8; color: #334155; font-size: 9.5pt; }
+blockquote p { margin: 2px 0; }
+table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 8.8pt; table-layout: fixed; }
+th { background: #eff6ff; color: #1e3a8a; font-weight: 700; text-align: left; }
+th, td { border: 1px solid #cbd5e1; padding: 4px 5px; vertical-align: top; word-break: break-word; }
+tr { page-break-inside: avoid; break-inside: avoid; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; background: #f1f5f9; padding: 1px 3px; border-radius: 2px; color: #0f172a; }
+pre { background: #0f172a; color: #e2e8f0; padding: 8px 10px; border-radius: 4px; font-size: 8.3pt; line-height: 1.45; white-space: pre-wrap; word-break: break-all; page-break-inside: avoid; }
+pre code { background: transparent; color: #e2e8f0; padding: 0; }
+ul, ol { margin: 4px 0 10px 0; padding-left: 22px; }
+li { margin: 2px 0; }
+hr { border: none; border-top: 1px solid #cbd5e1; margin: 14px 0; }
+strong { color: #0f172a; }
+p { margin: 6px 0; }
+</style></head><body>
+<h1>综合项目安全评估报告</h1>
+<blockquote>
+<p><strong>课程</strong>：《开源软件安全治理》课后拓展任务　|　<strong>报告类型</strong>：综合项目安全报告（SBOM · SCA · OpenSSF Scorecard）
+<strong>评估人</strong>：陈思宇（学号 f25015220）　|　<strong>评估日期</strong>：2026-12-17
+<strong>评估对象</strong>：两个综合项目站点——目标 A《综合智能体系统 · 选题库》、目标 B《AI 来赛 · 智能体选题库》（地址见第一章）</p>
+</blockquote>
+<h2>摘要</h2>
+<p>本报告按课后任务要求，对两个综合项目（均为 WorkBuddy 托管的浏览器端 Web 应用）做了一次<strong>产物级</strong>安全评估：只读抓取部署产物、清点组件并逐件记录 SHA-256 与许可、用公开数据源核验版本与已知漏洞、按 OpenSSF Scorecard 检查项逐项评估。全程未做主动渗透、未写入业务数据、未触碰云端后台。</p>
+<table>
+<thead>
+<tr>
+<th style="width:12%">维度</th>
+<th style="width:26%">目标 A：综合智能体系统选题库</th>
+<th style="width:26%">目标 B：AI 来赛选题库</th>
+<th style="width:36%">结论要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>形态</td>
+<td>纯静态前端（原生 JS，无框架）</td>
+<td>纯静态前端 + WorkBuddy 云 SDK（数据库/认证）+ 离线 Python 参考实现包</td>
+<td>均为部署产物可完整枚举的轻量站点</td>
+</tr>
+<tr>
+<td>SBOM 组件</td>
+<td>6（第一方 5 + 第三方 1）</td>
+<td>12（第一方 10 + 第三方 1 + 发布包 1）</td>
+<td>合并清单 18 个组件，CycloneDX 1.5</td>
+</tr>
+<tr>
+<td>第三方依赖</td>
+<td><code>@tencent-ai/workbuddy-analytics@0.1.4</code>（CDN <code>@latest</code> 引入）</td>
+<td><code>@tencent-ai/workbuddy-cloud-sdk@0.1.4</code>（vendor 文件，<code>@dev</code> 构建）</td>
+<td>均 MIT、无传递依赖、无仓库元数据</td>
+</tr>
+<tr>
+<td>已知漏洞（OSV）</td>
+<td>0 条</td>
+<td>0 条</td>
+<td>评估时点未命中；不等于无漏洞</td>
+</tr>
+<tr>
+<td>许可</td>
+<td>MIT（上游）+ 自研代码无 LICENSE（NOASSERTION）</td>
+<td>MIT（上游）+ 自研代码与 kit 无 LICENSE（NOASSERTION）</td>
+<td>灰名单 2 项未登记</td>
+</tr>
+<tr>
+<td>OpenSSF Scorecard</td>
+<td>无公开源码仓 → 官方工具无法评分</td>
+<td>同左</td>
+<td>按部署产物可观测项人工预评 <strong>0/10</strong></td>
+</tr>
+<tr>
+<td>综合风险判断</td>
+<td><strong>中</strong>（1 高 + 1 高 + 共性中/低项）</td>
+<td><strong>中</strong>（共性高项 + 2 中 + 待确认项）</td>
+<td>演示/教学场景可用，进入真实业务前须先修 P0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>最需要先处理的三件事</strong>：① 目标 A 用 <code>@latest</code> 从 CDN 引脚本且无 SRI（锁版本 + 验哈希），违反治理第 4 句；② 目标 A 管理端口令 <code>admin</code> 硬编码在页面脚本里、登记数据存浏览器 localStorage，访问控制形同虚设；③ 两个站点都没有安全响应头（CSP、X-Frame-Options、nosniff、Referrer-Policy、HSTS），且自研代码与参考实现包均无 LICENSE。全部缺陷与修法见第五章、第六章。</p>
+<hr />
+<h2>一、评估对象与边界</h2>
+<h3>1.1 评估对象</h3>
+<table>
+<thead>
+<tr>
+<th style="width:14%">项</th>
+<th style="width:43%">目标 A</th>
+<th style="width:43%">目标 B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>名称</td>
+<td>综合智能体系统 · 选题库</td>
+<td>AI 来赛 · 智能体选题库（东浩兰生集团 AI 劳动竞赛）</td>
+</tr>
+<tr>
+<td>地址</td>
+<td><code>https://multi-agent-cases.app.workbuddy.host/?sharecode=NJ35Z55SX2</code></td>
+<td><code>https://wbapp-9xzmlqnsachfnmbtpkuatc.app.workbuddy.host/?sharecode=2VP7KKPDKQ</code></td>
+</tr>
+<tr>
+<td>业务内容</td>
+<td>50 个多智能体案例（4 人一组分 4 个 agent），按案例集/行业/编排模式/难度筛选，组长+组员登记选题</td>
+<td>100 个 Harness 智能体题目（6 业务赛道），案例效果墙、选题测评、登记看板、管理端释放、导出 CSV、可下载 <code>harness-kit.zip</code></td>
+</tr>
+<tr>
+<td>页面更新时间</td>
+<td><code>Last-Modified: Sat, 12 Dec 2026 00:22:25 GMT</code></td>
+<td><code>Last-Modified: Fri, 04 Dec 2026 05:04:39 GMT</code>（资源带 <code>?v=20261204c</code>）</td>
+</tr>
+<tr>
+<td>访问控制</td>
+<td>分享码网关（不带 sharecode 返回 403）</td>
+<td>同左</td>
+</tr>
+<tr>
+<td>后端</td>
+<td>无自建后端；数据存 <code>localStorage</code></td>
+<td>WorkBuddy 云服务：<code>selections</code> 表 + RPC <code>admin_login</code> / <code>admin_release</code>；OAuth 中继 <code>https://www.workbuddy.cn/v2/as/genie-baas/oauth</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>入口说明：题面给的两个地址分别为「综合项目遴选地址」与「综合项目地址 2」。第一个地址截图中的分享码与后文粘在一起（<code>NJ35Z55SX</code> + 下一行文字首字），按 10 位分享码规律补全为 <code>NJ35Z55SX2</code> 后访问成功（200），本报告以实际可访问的完整地址为准。</p>
+</blockquote>
+<h3>1.2 评估范围与不做的事</h3>
+<p><strong>做了</strong>：<code>GET</code> 抓取两个入口页与全部静态引用（HTML/CSS/JS/zip）；对每个文件记字节数、SHA-256、SHA-384；从 npm registry 与 jsDelivr API 解析上游包的版本、许可、发布时间、文件个数；用 OSV API 按 npm 包名（全版本）查已知漏洞；把 vendor 文件与 npm 官方 tarball 逐字节比对；按治理十句话第 10 条检查应急联络/安全策略文件是否存在；按 Scorecard 18 个检查项做“有仓可评 / 无仓看产物”的逐项人工预评。</p>
+<p><strong>没做（局限）</strong>：未做任何主动渗透（不试口令、不爆破分享码、不写数据库）；云服务侧（<code>genie-baas</code>）的 RLS 策略、函数源码、唯一约束无法从外部验证，只能标“待责任方确认”；两个站点均<strong>未找到公开源码仓库</strong>（页面无仓库链接、GitHub 代码/仓库搜索无结果、npm 包元数据 <code>repository</code> 字段为空），因此源码级 SAST、依赖锁文件、提交签名、分支保护等仓库内证据缺失——报告中凡属推断均明确标注。</p>
+<h3>1.3 方法与数据源</h3>
+<ol>
+<li>抓取：<code>curl</code> 带分享码访问入口拿 Cookie（<code>__wb_rsc</code>，HttpOnly/Secure），再下静态资源（见第七章命令）。</li>
+<li>SBOM：脚本 <code>gen_sbom.py</code> 生成 CycloneDX 1.5 JSON（3 份：目标 A、目标 B、合并），组件带 <code>hashes</code>（SHA-256 + SHA-384）、<code>purl</code>、<code>licenses</code>、<code>externalReferences</code>。</li>
+<li>SCA：数据源为 OSV（<code>api.osv.dev/v1/query</code>）、npm registry（<code>registry.npmjs.org</code>）、jsDelivr data API（<code>data.jsdelivr.com</code>）、GitHub REST（仓库检索）、OpenSSF Scorecard 公共 API（<code>api.securityscorecards.dev</code>）。</li>
+<li>证据：全部原始响应头、门禁响应、OSV 查询结果、npm 元数据摘要与 SBOM 均随本报告归档（<code>attachments/</code>）。</li>
+</ol>
+<hr />
+<h2>二、清单：SBOM</h2>
+<h3>2.1 组件清单（合并 SBOM，18 个组件）</h3>
+<p>标准：<strong>CycloneDX 1.5</strong>；合并文件 <code>attachments/sbom/cyclonedx_merged.json</code>（serialNumber 由目标标识确定性生成，便于复现）；分目标文件 <code>cyclonedx_targetA.json</code>（6 组件）、<code>cyclonedx_targetB.json</code>（12 组件）。下表 SHA-256 只列前 16 位，完整值在 JSON 与第七章附表。</p>
+<table>
+<thead>
+<tr>
+<th style="width:4%">#</th>
+<th style="width:5%">目标</th>
+<th style="width:16%">组件</th>
+<th style="width:13%">版本 / 解析</th>
+<th style="width:8%">类型</th>
+<th style="width:10%">来源</th>
+<th style="width:14%">许可</th>
+<th style="width:30%">SHA-256（前 16 位）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A</td>
+<td><code>index.html</code></td>
+<td>部署版</td>
+<td>第一方</td>
+<td>站点根</td>
+<td>NOASSERTION</td>
+<td><code>14f2636512a1bc1c</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>A</td>
+<td><code>app.js</code></td>
+<td>部署版</td>
+<td>第一方</td>
+<td>站点根</td>
+<td>NOASSERTION</td>
+<td><code>69a3c677ef38e1a3</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>A</td>
+<td><code>data.js</code></td>
+<td>20 案例</td>
+<td>第一方</td>
+<td>站点根</td>
+<td>NOASSERTION</td>
+<td><code>02235682d905e041</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>A</td>
+<td><code>data-extra.js</code></td>
+<td>30 案例</td>
+<td>第一方</td>
+<td>站点根</td>
+<td>NOASSERTION</td>
+<td><code>218fc608a79321d5</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>A</td>
+<td><code>styles.css</code></td>
+<td>部署版</td>
+<td>第一方</td>
+<td>站点根</td>
+<td>NOASSERTION</td>
+<td><code>db6392c86f363510</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>A</td>
+<td><code>@tencent-ai/workbuddy-analytics</code></td>
+<td>0.1.4（页面写 <code>@latest</code>）</td>
+<td><strong>第三方库</strong></td>
+<td>jsDelivr CDN</td>
+<td><strong>MIT</strong></td>
+<td><code>9d46175c50d50ae6</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>B</td>
+<td><code>index.html</code></td>
+<td>部署版</td>
+<td>第一方</td>
+<td>站点根</td>
+<td>NOASSERTION</td>
+<td><code>4b0da85053674bc2</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>B</td>
+<td><code>app.js</code></td>
+<td>部署版</td>
+<td>第一方</td>
+<td>站点根</td>
+<td>NOASSERTION</td>
+<td><code>142c397eb8356f74</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td>B</td>
+<td><code>style.css</code></td>
+<td>部署版</td>
+<td>第一方</td>
+<td>站点根</td>
+<td>NOASSERTION</td>
+<td><code>e0939c4024764b4c</code></td>
+</tr>
+<tr>
+<td>10–14</td>
+<td>B</td>
+<td><code>projects-1..5.js</code></td>
+<td>100 题数据（5 分片）</td>
+<td>第一方</td>
+<td>站点根</td>
+<td>NOASSERTION</td>
+<td><code>2f609de1…</code>、<code>4d09e60b…</code>、<code>9d533b54…</code>、<code>31ca73af…</code>、<code>893a434b…</code></td>
+</tr>
+<tr>
+<td>15</td>
+<td>B</td>
+<td><code>data/mvp-meta.js</code></td>
+<td>阶段一 MVP 元数据</td>
+<td>第一方</td>
+<td>站点根</td>
+<td>NOASSERTION</td>
+<td><code>db2a7fc4bd0e211c</code></td>
+</tr>
+<tr>
+<td>16</td>
+<td>B</td>
+<td><code>docs-meta.js</code></td>
+<td>说明书/提示词元数据</td>
+<td>第一方</td>
+<td>站点根</td>
+<td>NOASSERTION</td>
+<td><code>9bc347cb46c9ad90</code></td>
+</tr>
+<tr>
+<td>17</td>
+<td>B</td>
+<td><code>@tencent-ai/workbuddy-cloud-sdk</code></td>
+<td><strong>0.1.4</strong>（vendor 文件头写 <code>@dev/lib/index.global.js（2026-11-17）</code>）</td>
+<td><strong>第三方库</strong></td>
+<td>站点自托管 <code>vendor/</code></td>
+<td><strong>MIT</strong></td>
+<td><code>fd82877f6c3ac983</code></td>
+</tr>
+<tr>
+<td>18</td>
+<td>B</td>
+<td><code>harness-kit.zip</code></td>
+<td>发布包（<code>?v=20261204c</code>）</td>
+<td>发布物</td>
+<td>站点 <code>files/</code></td>
+<td>NOASSERTION（包内无 LICENSE）</td>
+<td><code>e4fa327c81d01922</code></td>
+</tr>
+</tbody>
+</table>
+<p>补充：目标 A 页面仅引用 1 个外部资源（jsDelivr 的 analytics 脚本）；目标 B 无任何外部脚本/CSS/字体，所有脚本与样式都由站点自身提供（<code>index.html</code> 中的 <code>codeharness.kuckit.dev</code>、<code>tmls.nyc</code> 等只是文内超链接，不是资源加载）。</p>
+<h3>2.2 发布包 <code>harness-kit.zip</code> 的组成（SBOM 第 3 层）</h3>
+<ul>
+<li>压缩包 391,426 字节，SHA-256 <code>e4fa327c81d0192264b869b36eb7a79b446893f48930cc6f7c4787aa370c393a</code>，无 zip 注释、无签名；</li>
+<li>解压 116 个条目：<strong>11 个 <code>.py</code>（合计 1,032 行）</strong>、102 个 <code>.json</code>（题号数据 100 份 + <code>project.json</code> + <code>data/faq.json</code>）、<code>README.md</code>、<code>六模块对照.md</code>、<code>使用说明.docx</code>；</li>
+<li>路径检查未发现 <code>../</code> 或绝对路径；条目名均为 <code>kit/</code> 前缀；</li>
+<li><strong>Python 依赖 = 0 个第三方包</strong>：<code>import</code> 统计只出现 <code>json, os, sys, subprocess, threading, datetime, difflib, hashlib, time, collections, pprint</code> 与包内模块（<code>config, events, agent, tools, cases, evaluation, llm_stub, checkpoint, knowledge</code>），与 README「纯 Python 标准库，不装包、不联网、不调真实大模型」一致；未发现 <code>eval / exec / pickle / urllib / socket / os.system</code>；</li>
+<li><code>subprocess</code> 仅出现在 <code>run.py</code>、<code>switch.py</code>，用途是以固定参数重新拉起自身（<code>[sys.executable, script, "--worker", "crash"|"resume"]</code>），无可注入的拼接参数；</li>
+<li><strong>包内无 LICENSE / NOTICE</strong>，<code>使用说明.docx</code> 与 <code>README.md</code> 未声明许可。</li>
+</ul>
+<h3>2.3 SBOM 暴露的四个清单问题</h3>
+<ol>
+<li><strong>未锁版本</strong>：目标 A 用 <code>@tencent-ai/workbuddy-analytics@latest</code> 引入，<code>@latest</code> 是移动标签，抓取日解析为 0.1.4（文件头 <code>/* @tencent-ai/workbuddy-analytics@0.1.4 */</code>，199,884 字节），但站点无法证明下次加载到的是同一份内容；且 <code>&lt;script&gt;</code> 无 <code>integrity</code> 属性。</li>
+<li><strong>vendor 件无版本标识</strong>：目标 B 的 <code>workbuddy-cloud-sdk.js</code> 文件头只写 <code>workbuddy-cloud-sdk@dev/lib/index.global.js（2026-11-17）</code>，字节与 npm 上 <code>0.1.4</code> 及 <code>0.1.4-dev.71e5d1e.202611161655</code>、<code>0.1.4-dev.7a7e653.202612091055</code> 三个 tarball 中的 <code>package/lib/index.global.js</code> 完全一致（SHA-256 <code>fd82877f6c3ac9836e604ad400ac5d84b26a39e98d1d871536781046a7ac3d27</code>）→ 可追溯，但依靠本次人工比对；页面上的 <code>?v=20261204c</code> 是缓存破坏参数，不是版本号。</li>
+<li><strong>许可缺声明</strong>：18 个组件中 15 个第一方/发布物为 NOASSERTION（无 LICENSE），只有两个上游 npm 包为 MIT。</li>
+<li><strong>发布包无校验和</strong>：<code>harness-kit.zip</code> 无页面公示的哈希或签名，使用者下载后无法自行核对与 SBOM 是否同一份。</li>
+</ol>
+<hr />
+<h2>三、系统分析：SCA</h2>
+<h3>3.1 已知漏洞（OSV）</h3>
+<table>
+<thead>
+<tr>
+<th style="width:30%">组件</th>
+<th style="width:38%">查询方式</th>
+<th style="width:32%">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@tencent-ai/workbuddy-analytics</code></td>
+<td><code>POST api.osv.dev/v1/query</code>，包名 + ecosystem=npm（全版本）</td>
+<td><code>{}</code>，<strong>0 条</strong></td>
+</tr>
+<tr>
+<td><code>@tencent-ai/workbuddy-cloud-sdk</code></td>
+<td>同上</td>
+<td><code>{}</code>，<strong>0 条</strong></td>
+</tr>
+</tbody>
+</table>
+<p>两个包在 npm 元数据中 <code>dependencies</code> 均为空对象，<strong>无传递依赖</strong>，SBOM 不会因嵌套依赖膨胀。第一方 JS 与 Python kit 无第三方成分，无 CVE 数据库可比对；目标 B 的 <code>harness-kit.zip</code> 纯标准库，漏洞面取决于运行时 Python 版本（本机为 3.14 系列）。</p>
+<p><strong>判断</strong>：评估时点（2026-12-17）无已知 CVE 被命中，属“未发现”而非“不存在”。由于版本未锁（F-01）或未在清单登记（F-06），若上游后续发版或撤回，站点无法自动获得修复或复现旧版，所以“0 漏洞”这一结论本身不可长期外推。</p>
+<h3>3.2 供应链成熟度与来源核验</h3>
+<table>
+<thead>
+<tr>
+<th style="width:18%">维度</th>
+<th style="width:31%">analytics</th>
+<th style="width:51%">cloud-sdk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>npm 版本数</td>
+<td>6（0.0.0-stage 起，最新 0.1.4）</td>
+<td>20（最新 0.1.4，dev 通道 <code>0.1.4-dev.7a7e653.202612091055</code>）</td>
+</tr>
+<tr>
+<td>许可</td>
+<td>MIT</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td>发布者/仓库字段</td>
+<td><code>repository: null</code></td>
+<td><code>repository: null</code></td>
+</tr>
+<tr>
+<td>依赖</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>站点固定方式</td>
+<td><code>@latest</code>（<strong>未固定</strong>）</td>
+<td>vendor 文件（<strong>手工固定</strong>，靠字节比对确认是 0.1.4）</td>
+</tr>
+</tbody>
+</table>
+<p>两份包都没有公开仓库元数据（也无 README、CHANGELOG、维护者信息的可检索来源），治理第 2 句的“五查”中：<strong>维护、修复、许可证</strong>可部分回答（版本更新频率可见 6 / 20 个版本；MIT 明确），<strong>背书、替代</strong>无法从公开数据判断（无仓库、无 stars、无 release 签名）→ 记为“未能完成五查”，这也是 Scorecard 无法给分的原因（见第四章）。</p>
+<p>另有一条设计层面的观察：目标 B 把 SDK 文件 vendor 到自有站点域下而非运行时外链 CDN，减少了运行时被 CDN 替换的风险；代价是版本升级靠手工搬运、站点不会自动获得上游修复。目标 A 的做法相反（运行时直连 CDN + <code>@latest</code>），是本次评估中最高危的供应链暴露面：一旦 jsDelivr 侧包内容变化或包被接管，所有访客浏览器直接加载新脚本，站点侧无任何拦截点。</p>
+<h3>3.3 许可合规分析</h3>
+<table>
+<thead>
+<tr>
+<th style="width:20%">组件</th>
+<th style="width:14%">许可</th>
+<th style="width:22%">判定（白/灰/黑）</th>
+<th style="width:44%">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@tencent-ai/workbuddy-analytics@0.1.4</code></td>
+<td>MIT</td>
+<td>白</td>
+<td>允许商用、修改、再分发，保留版权与许可声明即可</td>
+</tr>
+<tr>
+<td><code>@tencent-ai/workbuddy-cloud-sdk@0.1.4</code></td>
+<td>MIT</td>
+<td>白</td>
+<td>同上；vendor 时须把 MIT 声明随文件保留</td>
+</tr>
+<tr>
+<td>目标 A 第一方 5 个文件</td>
+<td>无 LICENSE（NOASSERTION）</td>
+<td><strong>灰</strong></td>
+<td>无许可 = 默认保留全部权利；对外复用需作者授权</td>
+</tr>
+<tr>
+<td>目标 B 第一方 10 个文件</td>
+<td>无 LICENSE（NOASSERTION）</td>
+<td><strong>灰</strong></td>
+<td>同上</td>
+</tr>
+<tr>
+<td><code>harness-kit.zip</code>（116 文件）</td>
+<td>无 LICENSE（NOASSERTION）</td>
+<td><strong>灰</strong></td>
+<td>参考实现被下发给学员改、抄、跑，却没有许可文本；学员将其代码片段用于自己项目时权属不清</td>
+</tr>
+</tbody>
+</table>
+<p>建议把这两项灰名单显式登记进清单：要么补 <code>LICENSE</code>（MIT 或其它）与 <code>NOTICE</code>，要么在清单里写“仅限本课程教学使用”，不让灰区悬空（治理第 9 句）。</p>
+<h3>3.4 安全配置与攻击面发现</h3>
+<table>
+<thead>
+<tr>
+<th style="width:6%">编号</th>
+<th style="width:7%">级别</th>
+<th style="width:7%">对象</th>
+<th style="width:42%">问题</th>
+<th style="width:38%">证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F-01</td>
+<td><strong>高</strong></td>
+<td>A</td>
+<td>第三方脚本 <code>@latest</code> 未锁版本、无 SRI，运行时从公网 CDN 直引</td>
+<td><code>index.html</code> 第 7 行 <code>&lt;script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"&gt;&lt;/script&gt;</code></td>
+</tr>
+<tr>
+<td>F-02</td>
+<td><strong>高</strong></td>
+<td>A</td>
+<td>管理端口令硬编码 <code>DEFAULT_PASS = 'admin'</code>，比对在浏览器内完成；登记数据存 <code>localStorage['mac_selection_v2']</code>（与 <code>pass</code> 字段同存）</td>
+<td><code>app.js</code>：<code>if ($('adPass').value === store.pass) { adminUnlocked = true; ... }</code>；<code>saveStore()</code> 写 localStorage</td>
+</tr>
+<tr>
+<td>F-03</td>
+<td>中</td>
+<td>B</td>
+<td>管理口令持久化在 <code>sessionStorage['harness_admin']</code>（含用户名与口令明文），标签页存活期间可被同源脚本读取</td>
+<td><code>app.js</code>：<code>sessionStorage.setItem('harness_admin', JSON.stringify({ u: u, p: p }))</code>（每次 <code>admin_release</code> 仍会回库二次校验，属缓解措施）</td>
+</tr>
+<tr>
+<td>F-04</td>
+<td>中</td>
+<td>A+B</td>
+<td>响应头缺 CSP、X-Frame-Options、X-Content-Type-Options、Referrer-Policy、Strict-Transport-Security、Permissions-Policy</td>
+<td><code>evidence/headers_site1.txt</code>、<code>headers_site2.txt</code>（仅见 <code>Server</code>、<code>Set-Cookie</code>、<code>Last-Modified</code> 等）</td>
+</tr>
+<tr>
+<td>F-05</td>
+<td>中（待确认）</td>
+<td>B</td>
+<td>云数据库 <code>selections</code> 的 RLS / 唯一约束不可从外部验证；前端先 <code>select</code> 再 <code>insert</code>，直接调 REST 绕过页面的可能性取决于服务端策略；<code>publishableKey</code> 公开在前端属设计（可发布密钥）</td>
+<td><code>app.js</code>：<code>cloud.database.from('selections').select(...).eq('project_id', p.id)</code> → <code>insert({... client_token})</code>；页面自述“数据库层面保证一题只归一人”</td>
+</tr>
+<tr>
+<td>F-06</td>
+<td>中</td>
+<td>B</td>
+<td>vendor 的 SDK 无版本号、无来源说明、无许可声明；页面 <code>?v=</code> 非版本锁</td>
+<td><code>vendor/workbuddy-cloud-sdk.js</code> 文件头；与 npm tarball 字节一致（<code>fd82877f…</code>）</td>
+</tr>
+<tr>
+<td>F-07</td>
+<td>中</td>
+<td>B</td>
+<td><code>harness-kit.zip</code> 发布无 SHA-256/签名，下载方可被替换而不自知</td>
+<td>页面两处下载链接均为 <code>files/harness-kit.zip?v=20261204c</code>，无校验信息</td>
+</tr>
+<tr>
+<td>F-08</td>
+<td>低-中</td>
+<td>A+B</td>
+<td>第一方代码与 kit 均无 LICENSE/NOTICE，灰名单未登记</td>
+<td>见 3.3</td>
+</tr>
+<tr>
+<td>F-09</td>
+<td>低</td>
+<td>A+B</td>
+<td>无构建版本标识（仅 <code>?v=20261204c</code> 缓存参数），部署内容与审计记录无法自动对应</td>
+<td><code>index.html</code> 资源版本参数；SBOM 靠事后抓取</td>
+</tr>
+<tr>
+<td>F-10</td>
+<td>低</td>
+<td>B</td>
+<td>依赖外部域 <code>www.workbuddy.cn</code> 的 OAuth 中继与云 endpoint，信任链未在页面/NOTICE 说明</td>
+<td><code>app.js</code> 中 <code>publicConfig.oauthRelayBaseUrl = 'https://www.workbuddy.cn/v2/as/genie-baas/oauth'</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>做对了的（正面控制，评估时确认存在）</strong>：</p>
+<ul>
+<li>两个站点的分享码门禁有效：不带 sharecode 的 <code>GET /</code> 返回 <strong>403</strong>（<code>evidence/gate_check.txt</code>）；</li>
+<li>会话 Cookie <code>__wb_rsc</code> 为 <code>HttpOnly; Secure; SameSite=None; Max-Age=2592000</code>；</li>
+<li>页面渲染用户输入前调用 <code>esc()</code> 逐字符替换 <code>&amp; &lt; &gt; " '</code>（站点 A/B 的 <code>innerHTML</code> 拼接处均先转义；其余未转义位置拼接的是内部数据或数字），未发现 <code>eval</code> / <code>new Function</code> / <code>document.write</code>；</li>
+<li>站点 B 管理动作（<code>admin_login</code> / <code>admin_release</code>）每次操作都送云端 RPC 重新校验口令，而不是像站点 A 那样只比一次前端变量；</li>
+<li>站点 B 登记表字段只有姓名、单位、队伍、选题理由（页面声明不收手机号、身份证等个人信息）；</li>
+<li>kit 不联网、无第三方包、<code>subprocess</code> 仅固定参数自调用。</li>
+</ul>
+<h3>3.5 发现定级说明</h3>
+<p>F-02 之所以定“高”：它不只是“演示弱口令”，而是把<strong>访问控制、数据完整性、持久化</strong>三件事全部放在客户端——任何访客打开 DevTools 或在地址栏执行一行 <code>localStorage.getItem('mac_selection_v2')</code> 就能读取全部已登记名单（含姓名、组员、选题）并写入伪造记录；口令 <code>admin</code> 直接出现在 <code>app.js</code> 源码里。页面确实标注了“同一浏览器内互斥”，属于演示设计，但只要被当作正式登记工具使用就会立刻越界。F-01 定“高”的原因：影响面是<strong>每一个访客</strong>的浏览器、触发条件是外部 CDN 上的移动标签，站点侧零可见性、零拦截点。</p>
+<hr />
+<h2>四、系统评分：OpenSSF Scorecard</h2>
+<h3>4.1 官方评分结论：无法直接评分（无公开源码仓库）</h3>
+<table>
+<thead>
+<tr>
+<th style="width:40%">尝试路径</th>
+<th style="width:60%">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>页面内查找仓库链接</td>
+<td>目标 A/B 页面与脚本中均无 GitHub/GitCode/AtomGit 仓库地址</td>
+</tr>
+<tr>
+<td>GitHub 仓库搜索（站名、项目名、关键类名）</td>
+<td>无命中（只命中同名无关项目）</td>
+</tr>
+<tr>
+<td>npm 元数据 <code>repository</code> 字段</td>
+<td>两个包均为 <code>null</code></td>
+</tr>
+<tr>
+<td><code>GET https://api.securityscorecards.dev/projects/github.com/...</code></td>
+<td>目标无仓库可填；唯一可试的自有仓 <code>daneeller/fde-handover-collab</code> 返回 404（未收录，仅说明 API 可达）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Scorecard 的评分对象是代码仓库</strong>（分支保护、代码评审、CI 测试、依赖更新、固定依赖、发布签名等 18 项全部读仓库元数据）。两个综合项目是托管部署产物、没有公开仓库，所以<strong>官方工具无法给出分数</strong>；报告中不编造分数，只给两样东西：一是可观测面的逐项人工预评（4.2），二是公开仓库后可直接复现的评分命令（4.3）。</p>
+<h3>4.2 按 Scorecard 检查项的人工预评（仅依据部署产物可观测面）</h3>
+<table>
+<thead>
+<tr>
+<th style="width:4%">#</th>
+<th style="width:22%">检查项</th>
+<th style="width:10%">结论</th>
+<th style="width:49%">依据</th>
+<th style="width:15%">预估分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>License</td>
+<td>未满足</td>
+<td>15 个第一方/发布物组件 NONE；无 LICENSE 文件</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Pinned-Dependencies</td>
+<td>未满足</td>
+<td><code>@latest</code> 无 SRI；vendor 无版本锁；zip 无校验和</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Signed-Releases</td>
+<td>未满足</td>
+<td>无 release、无签名、无发布哈希</td>
+<td>0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Security-Policy</td>
+<td>未满足</td>
+<td>无 <code>SECURITY.md</code> / <code>security.txt</code> / 漏洞上报渠道</td>
+<td>0</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Dependency-Update-Tool</td>
+<td>未满足</td>
+<td>依赖靠人工搬运，无自动更新/告警配置可观测</td>
+<td>0</td>
+</tr>
+<tr>
+<td>6</td>
+<td>SAST</td>
+<td>未满足</td>
+<td>无可观测的静态扫描配置或结果</td>
+<td>0</td>
+</tr>
+<tr>
+<td>7</td>
+<td>CI-Tests</td>
+<td>未满足</td>
+<td>无可观测的 CI 与测试结果（kit 的自检 <code>run.py</code> 是业务自检非 CI）</td>
+<td>0</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Code-Review</td>
+<td>未满足</td>
+<td>无公开评审记录</td>
+<td>0</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Branch-Protection</td>
+<td>不适用</td>
+<td>无仓库</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Contributors</td>
+<td>不适用</td>
+<td>无仓库提交史</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Maintained</td>
+<td>不适用</td>
+<td>无仓库活跃度数据</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Dangerous-Workflow</td>
+<td>不适用</td>
+<td>无 CI 工作流</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Binary-Artifacts</td>
+<td>不适用（可观测面无二进制可执行物；docx/zip 为文档与源码包）</td>
+<td><code>harness-kit.zip</code> 仅文本源码与文档</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Token-Permissions</td>
+<td>不适用</td>
+<td>无仓库工作流</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Vulnerabilities</td>
+<td>不适用（无仓库告警）；OSV 侧 0 条</td>
+<td>3.1</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Fuzzing</td>
+<td>不适用</td>
+<td>无模糊测试设施</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>17</td>
+<td>CII-Best-Practices</td>
+<td>未满足</td>
+<td>无 OpenSSF Best Practices 徽章</td>
+<td>0</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Packaging</td>
+<td>不适用</td>
+<td>非发行包形态</td>
+<td>N/A</td>
+</tr>
+</tbody>
+</table>
+<p><strong>可观测面折算：0 / 10。</strong>（9 项可判定的检查项全部为 0，9 项因无仓库不适用。）该分数只反映“部署产物暴露出的治理成熟度”，不等同于官方 Scorecard 总分；官方总分在建立公开仓库后按 18 项加权计算。</p>
+<h3>4.3 补齐仓库后的复现方式与预期</h3>
+<pre><code class="language-bash"># 安装 CLI（v5.7.0，本机 GitHub 可达：scorecard_5.7.0_windows_amd64.tar.gz）
+scorecard --repo=github.com/&lt;owner&gt;/&lt;repo&gt; --show-details --format=json
+
+# 或走公共 API（仓库被收录后 ~每周更新）
+curl -s https://api.securityscorecards.dev/projects/github.com/&lt;owner&gt;/&lt;repo&gt; | jq .
+</code></pre>
+<p>按现有产物状态，即使今天把源码推上公开仓库，能立刻拿到的也只有 License 0→(补 LICENSE 后 10)、Pinned-Dependencies 0→(锁版本+SRI/锁文件后 10)、Signed-Releases 0→(发布签名/哈希后 10) 三块；其余 Branch-Protection、Code-Review、CI-Tests、SAST、Dependency-Update-Tool、Security-Policy 需配套流程后才能得分。<strong>合理目标：补 LICENSE + 固定依赖 + 发布哈希 + SECURITY.md + 分支保护 + CI/CodeQL + Dependabot/OSV-Scanner + 签名发布，Scorecard 可到 6–8 / 10。</strong></p>
+<hr />
+<h2>五、与「治理十句话」逐条对照</h2>
+<table>
+<thead>
+<tr>
+<th style="width:4%">#</th>
+<th style="width:22%">治理条款</th>
+<th style="width:10%">判定</th>
+<th style="width:64%">本次评估证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>先有清单（SBOM），再谈安全</td>
+<td><strong>部分</strong></td>
+<td>本次产出 3 份 CycloneDX 1.5 SBOM（18 组件），但站点自身未维护、未随发布生成，靠事后抓取（F-09）</td>
+</tr>
+<tr>
+<td>2</td>
+<td>新组件引入前五查：维护、修复、许可证、背书、替代</td>
+<td><strong>部分</strong></td>
+<td>许可证 MIT 可查；版本更新频率可见（6 / 20 个版本）；<code>repository: null</code>，维护者、背书、替代方案无法查（3.2）</td>
+</tr>
+<tr>
+<td>3</td>
+<td>所有零件一个门进：私有仓库统一入口、进门检查</td>
+<td><strong>不符合</strong></td>
+<td>目标 A 运行时直连 jsDelivr 取 <code>@latest</code>（F-01）；目标 B 手工 vendor、无入口检查记录</td>
+</tr>
+<tr>
+<td>4</td>
+<td>锁版本 + 验哈希，不让包被悄悄换掉</td>
+<td><strong>不符合</strong></td>
+<td>F-01 <code>@latest</code> 无 SRI；F-06 vendor 无版本；F-07 发布包无哈希</td>
+</tr>
+<tr>
+<td>5</td>
+<td>账号开双因素，权限只给够用的</td>
+<td><strong>不符合</strong></td>
+<td>F-02 客户端口令 <code>admin</code>；F-03 口令进 sessionStorage；F-05 云端权限边界待确认；无 2FA</td>
+</tr>
+<tr>
+<td>6</td>
+<td>安装脚本默认关，要用先审</td>
+<td><strong>符合</strong></td>
+<td>两站无安装脚本；kit 需手动 <code>python run.py</code>；仅 <code>subprocess</code> 固定参数自调用</td>
+</tr>
+<tr>
+<td>7</td>
+<td>先修已被利用的漏洞，不只看分数</td>
+<td><strong>符合（暂无可修）</strong></td>
+<td>OSV 两包 0 条；无第三方传递依赖；保持 OSV-Scanner / Dependabot 常态扫描即可</td>
+</tr>
+<tr>
+<td>8</td>
+<td>发布要签名，部署前要验签</td>
+<td><strong>不符合</strong></td>
+<td>F-07：zip 无签名无校验和；SDK vendor 无来源校验记录</td>
+</tr>
+<tr>
+<td>9</td>
+<td>许可证建白 / 灰 / 黑名单，写进清单</td>
+<td><strong>部分</strong></td>
+<td>MIT 白名单 2 项已登记；NOASSERTION 灰名单 15 项未登记、未决策（3.3）</td>
+</tr>
+<tr>
+<td>10</td>
+<td>出事先止血换钥匙，再通知、再复盘</td>
+<td><strong>不符合</strong></td>
+<td>无 <code>SECURITY.md</code> / <code>security.txt</code> / 漏洞反馈渠道；云 <code>publishableKey</code> 轮换路径未文档化</td>
+</tr>
+</tbody>
+</table>
+<p>对照结果：<strong>完全符合 2 条（第 6、7），部分符合 3 条（第 1、2、9），不符合 5 条（第 3、4、5、8、10）。</strong> 与 Scorecard 可观测面 0/10 的结论一致：功能可用、治理缺位。</p>
+<hr />
+<h2>六、修复建议</h2>
+<h3>P0（上线前必须改，工作量小）</h3>
+<p><strong>修 F-01：锁版本 + 加 SRI（或自托管）</strong></p>
+<pre><code class="language-html">&lt;!-- 方案一：钉版本 0.1.4 + SRI（抓取日实际内容的 sha384） --&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.4/lib/analytics.global.js&quot;
+        integrity=&quot;sha384-4PgOWo7ScVCRNDxGXg6aDSJrQM0TmIiVu30OXpz5CqPO/ixLmPXqMzj74csFV8vi&quot;
+        crossorigin=&quot;anonymous&quot; defer&gt;&lt;/script&gt;
+&lt;!-- 方案二（更稳）：下载同一文件到自有站点 static/ 并纳入 SBOM，升级靠 PR 审阅 --&gt;
+</code></pre>
+<p><strong>修 F-02：目标 A 管理端撤掉“前端假鉴权”</strong></p>
+<ul>
+<li>最低限度：删除 <code>DEFAULT_PASS = 'admin'</code>；把页面文案改为“演示模式，请勿录入真实姓名”；管理端在无口令时直接隐藏，不提供“查看全部”。</li>
+<li>正解：复用目标 B 的做法——登记落云端数据库，口令校验放 RPC（<code>security definer</code>），每次管理动作回库二次校验；客户端不在 localStorage 保存 <code>pass</code>；若仍需本地演示，明确写“仅当前浏览器可见”。</li>
+</ul>
+<p><strong>修 F-04：补安全响应头</strong>（网关可配则配响应头；只能改 HTML 时退而求其次放 <code>&lt;meta&gt;</code>，注意 <code>&lt;meta&gt;</code> 不能设置 <code>frame-ancestors</code>）</p>
+<pre><code>Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://wbapp-9xzmlqnsachfnmbtpkuatc.app.workbuddy.host https://www.workbuddy.cn; frame-ancestors 'none'; base-uri 'none'; object-src 'none'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+</code></pre>
+<h3>P1（本周内）</h3>
+<ul>
+<li><strong>F-03</strong>：<code>sessionStorage</code> 里的管理员口令改存内存变量（刷新重输）或换服务端会话（HttpOnly Cookie）；每次操作仍回库校验密码的做法保留。</li>
+<li><strong>F-05</strong>：请云侧确认并留档：<code>selections</code> 表启用 RLS（匿名只可 <code>select</code> 非敏感列 + <code>insert</code> 受限列；<code>update/delete</code> 仅 RPC）；<code>project_id</code> 加唯一约束；<code>client_token</code> 限流防重放；把策略 SQL 纳入版本管理。</li>
+<li><strong>F-06</strong>：vendor 文件首行加来源注释（包名、版本、registry、tarball sha512、npm integrity），在 <code>NOTICE</code> 记录；后续按官方 tarball 校验后整体替换，不做手工改动。</li>
+<li><strong>F-07</strong>：<code>harness-kit.zip</code> 下载页公示 SHA-256 <code>e4fa327c81d0192264b869b36eb7a79b446893f48930cc6f7c4787aa370c393a</code>，或对发布包做 minisign/cosign 签名，并附公钥。</li>
+</ul>
+<h3>P2（后续治理）</h3>
+<ul>
+<li><strong>F-08</strong>：两个前端工程与 <code>kit/</code> 各补 <code>LICENSE</code>（如 MIT）与版权头；若不公开许可，在 SBOM 的 <code>licenses</code> 中填课程专用声明，不再留 NOASSERTION。</li>
+<li><strong>F-09</strong>：资源名改内容哈希（<code>app.&lt;sha8&gt;.js</code>），每次发布同时产出 <code>sbom.json</code> + <code>deploy-manifest.json</code> 进仓库，部署即对账。</li>
+<li><strong>F-10</strong>：在 <code>NOTICE</code>/README 写明外部信任依赖（WorkBuddy 云服务、OAuth 中继域）及故障时的降级方式。</li>
+<li>新增 <code>/.well-known/security.txt</code> 与 <code>SECURITY.md</code>（反馈邮箱、响应时限、披露政策），补齐第 10 句。</li>
+</ul>
+<hr />
+<h2>七、复现步骤与证据索引</h2>
+<h3>7.1 复现命令</h3>
+<pre><code class="language-bash"># 1) 抓取（带分享码拿 Cookie 后下载静态资源）
+curl -s -c cj.txt -o index.html &quot;https://multi-agent-cases.app.workbuddy.host/?sharecode=NJ35Z55SX2&quot;
+curl -s -b cj.txt -o app.js &quot;https://multi-agent-cases.app.workbuddy.host/app.js&quot;
+# 目标 B 同理；另下 files/harness-kit.zip、vendor/workbuddy-cloud-sdk.js
+
+# 2) 门禁与响应头
+curl -s -o /dev/null -w '%{http_code}\n' &quot;https://multi-agent-cases.app.workbuddy.host/&quot;      # 403
+curl -sI &quot;https://wbapp-9xzmlqnsachfnmbtpkuatc.app.workbuddy.host/?sharecode=2VP7KKPDKQ&quot;
+
+# 3) 生成 SBOM 并核对哈希
+python gen_sbom.py
+sha256sum site2/vendor/workbuddy-cloud-sdk.js site2/files/harness-kit.zip
+python -c &quot;import hashlib,base64;b=open('site1/analytics.global.js','rb').read();print('sha384-'+base64.b64encode(hashlib.sha384(b).digest()).decode())&quot;
+
+# 4) 版本来历比对（vendor 件 = npm 0.1.4 tarball 内 lib/index.global.js）
+curl -sO https://registry.npmjs.org/@tencent-ai/workbuddy-cloud-sdk/-/workbuddy-cloud-sdk-0.1.4.tgz
+
+# 5) 漏洞查询
+curl -s -X POST https://api.osv.dev/v1/query -d '{&quot;package&quot;:{&quot;ecosystem&quot;:&quot;npm&quot;,&quot;name&quot;:&quot;@tencent-ai/workbuddy-analytics&quot;}}'
+curl -s -X POST https://api.osv.dev/v1/query -d '{&quot;package&quot;:{&quot;ecosystem&quot;:&quot;npm&quot;,&quot;name&quot;:&quot;@tencent-ai/workbuddy-cloud-sdk&quot;}}'
+
+# 6) Scorecard（目标无公开仓库，当前不可得；有仓后执行）
+scorecard --repo=github.com/&lt;owner&gt;/&lt;repo&gt; --show-details --format=json
+</code></pre>
+<h3>7.2 证据文件（<code>attachments/</code>）</h3>
+<table>
+<thead>
+<tr>
+<th style="width:30%">文件</th>
+<th style="width:70%">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sbom/cyclonedx_merged.json</code></td>
+<td>18 组件合并 SBOM（CycloneDX 1.5，含 SHA-256/SHA-384、purl、许可、来源）</td>
+</tr>
+<tr>
+<td><code>sbom/cyclonedx_targetA.json</code> / <code>cyclonedx_targetB.json</code></td>
+<td>分目标 SBOM（6 / 12 组件）</td>
+</tr>
+<tr>
+<td><code>evidence/headers_site1.txt</code> / <code>headers_site2.txt</code></td>
+<td>原始响应头（证明无 CSP/XFO/nosniff/HSTS 等）</td>
+</tr>
+<tr>
+<td><code>evidence/gate_check.txt</code></td>
+<td>无 sharecode 访问均 403</td>
+</tr>
+<tr>
+<td><code>evidence/osv_query_results.json</code></td>
+<td>两次 OSV 查询原始返回（均为 0 条）</td>
+</tr>
+<tr>
+<td><code>evidence/npm_metadata_summary.json</code></td>
+<td>两包 npm 元数据摘要（dist-tags、许可、repository: null、版本列表）</td>
+</tr>
+</tbody>
+</table>
+<h3>7.3 关键哈希全表（SHA-256）</h3>
+<table>
+<thead>
+<tr>
+<th style="width:32%">文件</th>
+<th style="width:12%">字节</th>
+<th style="width:56%">SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目标 A <code>index.html</code></td>
+<td>5,288</td>
+<td><code>14f2636512a1bc1c1cd512e45b435c96e5fa74f1a40279ba866df5571d5f58ac</code></td>
+</tr>
+<tr>
+<td>目标 A <code>app.js</code></td>
+<td>23,539</td>
+<td><code>69a3c677ef38e1a369f06d1095f1697054165373f29ed112af01031a93716987</code></td>
+</tr>
+<tr>
+<td>目标 A <code>data.js</code></td>
+<td>56,663</td>
+<td><code>02235682d905e041b206d85c1d43f90068e4dc9fecf8340d842c935dfd6e777f</code></td>
+</tr>
+<tr>
+<td>目标 A <code>data-extra.js</code></td>
+<td>71,847</td>
+<td><code>218fc608a79321d5334bc12f80b7c7c3fa3d171c676120c05dfe44e69e84e0dc</code></td>
+</tr>
+<tr>
+<td>目标 A <code>styles.css</code></td>
+<td>19,228</td>
+<td><code>db6392c86f363510e2767989d89af8ca9fc63567e3cf68f6baa484ea445f9613</code></td>
+</tr>
+<tr>
+<td>目标 A <code>analytics.global.js</code>（0.1.4）</td>
+<td>199,884</td>
+<td><code>9d46175c50d50ae6151edb3ee122cf9c61ef86782118106f960ce3bdf7002620</code></td>
+</tr>
+<tr>
+<td>目标 B <code>index.html</code></td>
+<td>33,261</td>
+<td><code>4b0da85053674bc24d2f090a5a46a0a82dce537e10a58f11f170ce00c16baa7c</code></td>
+</tr>
+<tr>
+<td>目标 B <code>app.js</code></td>
+<td>57,839</td>
+<td><code>142c397eb8356f74e52ff1a690805a867f21a5a374c5ddc245f851374d83e526</code></td>
+</tr>
+<tr>
+<td>目标 B <code>style.css</code></td>
+<td>30,723</td>
+<td><code>e0939c4024764b4ca699b447e85ecfead24eece5eedfe6a13f9d56f41913adc5</code></td>
+</tr>
+<tr>
+<td>目标 B <code>projects-1.js</code></td>
+<td>40,178</td>
+<td><code>2f609de1886e868331cf9cd4d5014cba3dacc3c88d6d5a79b6aed1333bd4c25c</code></td>
+</tr>
+<tr>
+<td>目标 B <code>projects-2.js</code></td>
+<td>29,037</td>
+<td><code>4d09e60b78ccc0176b9182c7953121396c73782fc3a8f8e3f804eac2e2663c36</code></td>
+</tr>
+<tr>
+<td>目标 B <code>projects-3.js</code></td>
+<td>38,843</td>
+<td><code>9d533b543bd76de8259fe20bbd80f923e3ff50b6d1f561098b387841b597c833</code></td>
+</tr>
+<tr>
+<td>目标 B <code>projects-4.js</code></td>
+<td>35,078</td>
+<td><code>31ca73af33aa66802b44b399cca19d6fdcaf577b2b9e2d0c367d9df8091fd0d89</code></td>
+</tr>
+<tr>
+<td>目标 B <code>projects-5.js</code></td>
+<td>28,583</td>
+<td><code>893a434b8cf1a1fe84f439264f12f60b211374824aab76f4959d5fa435648e92</code></td>
+</tr>
+<tr>
+<td>目标 B <code>data/mvp-meta.js</code></td>
+<td>73,420</td>
+<td><code>db2a7fc4bd0e211c30fdab0012d3d5a80a11339831f25d848819cab8ec62a701</code></td>
+</tr>
+<tr>
+<td>目标 B <code>docs-meta.js</code></td>
+<td>337,647</td>
+<td><code>9bc347cb46c9ad906222098f8d3ee6fcfe86d90c10afc61e63a0c2944370658f</code></td>
+</tr>
+<tr>
+<td>目标 B <code>vendor/workbuddy-cloud-sdk.js</code>（= npm 0.1.4）</td>
+<td>71,891</td>
+<td><code>fd82877f6c3ac9836e604ad400ac5d84b26a39e98d1d871536781046a7ac3d27</code></td>
+</tr>
+<tr>
+<td>目标 B <code>files/harness-kit.zip</code></td>
+<td>391,426</td>
+<td><code>e4fa327c81d0192264b869b36eb7a79b446893f48930cc6f7c4787aa370c393a</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>八、结论与声明</h2>
+<ol>
+<li><strong>清单（SBOM）</strong>：已完成。合并 18 个组件（第一方 15、第三方 2、发布包 1），CycloneDX 1.5 JSON 3 份，逐件 SHA-256/SHA-384、许可、来源、版本解析齐全；目标 B 的 Python 参考实现确认为纯标准库、零第三方包。</li>
+<li><strong>系统分析（SCA）</strong>：已完成。OSV 两个 npm 组件 0 条已知漏洞、零传递依赖；真实风险不在 CVE，而在<strong>版本未锁（<code>@latest</code> 无 SRI）、vendor 来源未标注、管理端客户端鉴权、响应头缺失、许可灰区</strong>五类，共 10 条发现（高 2、中 5、低-中 1、低 2，其中 1 条待云侧确认）。</li>
+<li><strong>评分（OpenSSF Scorecard）</strong>：两个目标均无公开源码仓库，官方工具无法评分（如实记录为“未评分”，不编造数字）；按部署产物可观测的 9 项检查全部未满足，<strong>可观测面 0/10</strong>；给出有仓后的复现命令与 6–8 分路线。</li>
+<li><strong>总体判断</strong>：作为课程演示/选题工具，功能完整、可托管运行，门禁与转义等基础控制存在；但以“进入真实业务”的标准看，<strong>当前不具备上线条件</strong>——先做 P0 三项（锁版本+SRI、撤客户端管理口令、补安全响应头），再做 P1 四项，再做 P2 治理项，即可把 Scorecard 可观测面从 0 拉到 3–4（P0 后约 3，P1 后约 5），完整补齐后可到 6–8。</li>
+<li><strong>声明</strong>：本报告为只读产物级评估，未主动探测云端后台，未验证 RLS/唯一约束等不可见配置（已在 F-05 标注“待确认”）；“0 条已知识别漏洞”只代表 2026-12-17 当天 OSV 数据源的查询结果；所有结论均可按第七章命令与附件原始数据复核。</li>
+</ol>
+<p><em>报告完 · 2026-12-17 · 陈思宇（f25015220）</em></p>
+</body></html>

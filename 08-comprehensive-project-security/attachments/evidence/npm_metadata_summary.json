@@ -1,0 +1,32 @@
+{
+ "analytics": {
+  "latest": "0.1.4",
+  "license": "MIT",
+  "repository": null,
+  "versions": [
+   "0.0.0-stage",
+   "0.1.0",
+   "0.1.1",
+   "0.1.2",
+   "0.1.3",
+   "0.1.4"
+  ]
+ },
+ "cloud-sdk": {
+  "dist-tags": {
+   "latest": "0.1.4",
+   "dev": "0.1.4-dev.7a7e653.202612091055"
+  },
+  "license": "MIT",
+  "repository": null,
+  "versions_count": 20,
+  "recent": [
+   "0.1.4",
+   "0.1.4-dev.ca27990.202610161713",
+   "0.1.4-dev.71e5d1e.202611161655",
+   "0.1.4-dev.ba663f1.202612071108",
+   "0.1.4-dev.5fb1ada.202612071131",
+   "0.1.4-dev.7a7e653.202612091055"
+  ]
+ }
+}
